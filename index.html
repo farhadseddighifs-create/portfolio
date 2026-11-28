@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <title>Farhad — Architect</title>
+   <link rel="preconnect" href="https://fonts.googleapis.com" />
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&family=Vazirmatn:wght@400;500;700&family=Markazi+Text:wght@400;500;600&display=swap" rel="stylesheet" />
+   <link rel="stylesheet" href="architect.css" />
+   <link rel="stylesheet" href="architect3.css" />
+</head>
+<body class="m-mat m-color">
+
+   <header class="site-header">
+      <div class="wrap bar">
+         <a class="mark" href="#top" data-i18n="brandMark">Farhad · Architecture</a>
+         <nav>
+            <a href="#profile" data-i18n="navProfile">Profile</a>
+            <a href="#works" data-i18n="navWorks">Selected Works</a>
+            <a href="#approach" data-i18n="navApproach">Approach</a>
+            <a href="#contact" data-i18n="navContact">Contact</a>
+         </nav>
+         <div class="lang" role="group" aria-label="Language">
+            <button type="button" data-lang="en" class="is-active">EN</button>
+            <button type="button" data-lang="fa">فا</button>
+         </div>
+      </div>
+   </header>
+
+   <main id="top">
+      <section class="hero">
+         <div class="wrap">
+            <p class="eyebrow" data-i18n="heroEyebrow">Architect · Spatial Design · Digital Practice</p>
+            <h1 data-i18n="heroTitle">Space shaped by light, order and use.</h1>
+            <p class="lede" data-i18n="heroLede">I design buildings and interiors where every line has a reason. My work sits between architecture and the digital tools that now shape how spaces are planned, shown and lived in.</p>
+            <a class="link-arrow" href="#works"><span data-i18n="heroCta">View selected works</span> <span aria-hidden="true">→</span></a>
+         </div>
+      </section>
+
+      <section id="profile" class="block">
+         <div class="wrap grid-2">
+            <div>
+               <h2 data-i18n="profileTitle">Profile</h2>
+            </div>
+            <div class="prose">
+               <p data-i18n="profileP1">Farhad is an architect working on residential, hospitality and small civic projects. He begins with the site, the climate and the people who will use the space, and develops the form from those constraints.</p>
+               <p data-i18n="profileP2">Alongside design practice, he builds software tools for drawing review, client presentation and project coordination. This lets him test ideas quickly and present them clearly.</p>
+            </div>
+         </div>
+      </section>
+
+      <section id="works" class="block block--tinted">
+         <div class="wrap">
+            <div class="section-head">
+               <h2 data-i18n="worksTitle">Selected Works</h2>
+            </div>
+
+            <div id="worksList" class="works-list"></div>
+         </div>
+      </section>
+
+      <section id="approach" class="block">
+         <div class="wrap">
+            <div class="section-head">
+               <h2 data-i18n="approachTitle">Approach</h2>
+            </div>
+            <ol class="steps">
+               <li><span class="step-no">i</span><h3 data-i18n="s1Title">Read the site</h3><p data-i18n="s1Text">Climate, context, access and the brief are studied before any form is drawn.</p></li>
+               <li><span class="step-no">ii</span><h3 data-i18n="s2Title">Test the idea</h3><p data-i18n="s2Text">Massing, light and circulation are tested in simple models and digital studies.</p></li>
+               <li><span class="step-no">iii</span><h3 data-i18n="s3Title">Document with precision</h3><p data-i18n="s3Text">Drawings and specifications are kept consistent so that what is built matches what was designed.</p></li>
+            </ol>
+         </div>
+      </section>
+
+      <section id="contact" class="block block--dark">
+         <div class="wrap grid-2">
+            <div>
+               <h2 data-i18n="contactTitle">Contact</h2>
+            </div>
+            <div class="prose">
+               <p data-i18n="contactText">For commissions, collaborations or a conversation about a project, get in touch.</p>
+               <p class="contact-line"><span data-i18n="contactEmailLabel">Email</span> <a href="mailto:name@example.com">name@example.com</a></p>
+               <p class="contact-line"><span data-i18n="contactCityLabel">Based in</span> <span data-i18n="contactCity">Tehran</span></p>
+            </div>
+         </div>
+      </section>
+   </main>
+
+   <footer class="site-footer">
+      <div class="wrap">
+         <p>&copy; 2026 Farhad. <span data-i18n="footer">All rights reserved.</span></p>
+      </div>
+   </footer>
+
+   <dialog id="projectDialog" aria-label="Project">
+      <div class="dlg-bar"><button type="button" class="dlg-close">Close</button></div>
+      <div class="dlg-scroll"><div class="wrap dlg-body"></div></div>
+   </dialog>
+
+   <script src="architect-projects.js"></script>
+   <script src="architect.js"></script>
+   <script src="architect-fx.js"></script>
+</body>
+</html>
