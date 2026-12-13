@@ -1,7 +1,7 @@
 // Project data + rendering for architect.html (cards, detail dialog, drawings).
 const UI = {
-   en: { view: "View project", close: "Close", brief: "Brief", strategy: "Design strategy", drawings: "Drawings", sample: "Sample project", facts: ["Area", "Year", "Location", "Role", "Status"] },
-   fa: { view: "مشاهدهٔ پروژه", close: "بستن", brief: "شرح پروژه", strategy: "راهبرد طراحی", drawings: "نقشه‌ها و ترسیم‌ها", sample: "پروژهٔ نمونه", facts: ["مساحت", "سال", "موقعیت", "نقش", "وضعیت"] }
+   en: { view: "View project", close: "Close", brief: "Brief", strategy: "Design strategy", drawings: "Drawings", sample: "Sample project", facts: ["Area", "Year", "Location", "Role", "Status"], jumpPlaceholder: "Go to a project ..." },
+   fa: { view: "مشاهدهٔ پروژه", close: "بستن", brief: "شرح پروژه", strategy: "راهبرد طراحی", drawings: "نقشه‌ها و ترسیم‌ها", sample: "پروژهٔ نمونه", facts: ["مساحت", "سال", "موقعیت", "نقش", "وضعیت"], jumpPlaceholder: "رفتن به پروژه ..." }
 };
 
 const W = (inner) => `<svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg" role="img">${inner}</svg>`;
@@ -124,6 +124,8 @@ function renderWorks() {
             <span class="link-arrow">${ui.view} <span aria-hidden="true">${l === "fa" ? "←" : "→"}</span></span>
          </div></article>`;
    }).join("");
+
+   populateDropdown();
    if (openId) fillDialog();
 }
 
@@ -142,6 +144,50 @@ function fillDialog() {
          <section><h3>${ui.brief}</h3>${t.brief.map((x) => `<p>${x}</p>`).join("")}</section>
          <section><h3>${ui.strategy}</h3><ul>${t.strategy.map((x) => `<li>${x}</li>`).join("")}</ul></section>
       </div>`;
+}
+
+function populateDropdown() {
+   const l = lang(), ui = UI[l], btn = document.getElementById("worksJump"), list = document.getElementById("worksDropdown");
+   if (!btn || !list) return;
+   
+   btn.querySelector(".dropdown-label").textContent = ui.jumpPlaceholder;
+   list.innerHTML = PROJECTS.map((p) => {
+      const t = p[l];
+      return `<li role="option" data-id="${p.id}">${p.no} — ${t.title}</li>`;
+   }).join("");
+   
+   list.querySelectorAll("li").forEach(li => {
+      li.addEventListener("click", () => {
+         selectDropdownItem(li.dataset.id);
+      });
+   });
+};
+
+function toggleDropdown() {
+   const btn = document.getElementById("worksJump"), list = document.getElementById("worksDropdown");
+   if (!btn || !list) return;
+   const isOpen = !list.hidden;
+   list.hidden = isOpen;
+   btn.setAttribute("aria-expanded", !isOpen);
+}
+
+function closeDropdown() {
+   const btn = document.getElementById("worksJump"), list = document.getElementById("worksDropdown");
+   if (!btn || !list) return;
+   list.hidden = true;
+   btn.setAttribute("aria-expanded", "false");
+}
+
+function selectDropdownItem(projectId) {
+   const btn = document.getElementById("worksJump"), list = document.getElementById("worksDropdown");
+   if (!btn || !list) return;
+   
+   const projectCard = document.querySelector(`.work[data-id="${CSS.escape(projectId)}"]`);
+   if (projectCard) {
+      projectCard.scrollIntoView({ behavior: "smooth", block: "center" });
+   }
+   
+   closeDropdown();
 }
 
 function openProject(id) {
@@ -165,3 +211,21 @@ document.addEventListener("keydown", (e) => {
    if (card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openProject(card.dataset.id); }
 });
 document.getElementById("projectDialog").addEventListener("close", () => { openId = null; });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const btn = document.getElementById("worksJump");
+  const list = document.getElementById("worksDropdown");
+
+  if (btn) {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleDropdown();
+    });
+  }
+  
+  if (list) {
+    document.addEventListener("click", () => {
+      closeDropdown();
+    });
+  }
+});

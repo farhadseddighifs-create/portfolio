@@ -1,7 +1,8 @@
 // Language switch for architect.html (EN / FA). Default: English.
 const STRINGS = {
    en: {
-      brandMark: "Farhad · Architecture",
+      brandName: "HOOMAN",
+       brandSub: "Architecture",
       navProfile: "Profile", navWorks: "Selected Works", navApproach: "Approach", navContact: "Contact",
       heroEyebrow: "Architect · Spatial Design · Digital Practice",
       heroTitle: "Space shaped by light, order and use.",
@@ -31,7 +32,8 @@ const STRINGS = {
       factLoc: "Location", factLocVal: "Northern slope, Tehran", factRole: "Role", factRoleVal: "Lead architect"
    },
    fa: {
-      brandMark: "فرهاد · معماری",
+      brandName: "هومن",
+       brandSub: "معماری",
       navProfile: "معرفی", navWorks: "آثار منتخب", navApproach: "رویکرد", navContact: "تماس",
       heroEyebrow: "معمار · طراحی فضا · تمرین دیجیتال",
       heroTitle: "فضایی که با نور، نظم و کاربرد شکل می‌گیرد.",
@@ -83,3 +85,70 @@ document.querySelectorAll(".lang button").forEach((btn) => {
 });
 
 setLanguage(localStorage.getItem("portfolioLang") || "en");
+
+// Logo click to scroll to very top
+const logoLink = document.querySelector(".mark");
+if (logoLink) {
+   logoLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+   });
+}
+
+// Mobile menu toggle
+const menuBtn = document.querySelector(".menu-toggle");
+const siteNav = document.getElementById("siteNav");
+if (menuBtn && siteNav) {
+   menuBtn.addEventListener("click", () => {
+      const open = siteNav.classList.toggle("is-open");
+      menuBtn.setAttribute("aria-expanded", open);
+   });
+   siteNav.querySelectorAll("a").forEach(a =>
+      a.addEventListener("click", () => {
+         siteNav.classList.remove("is-open");
+         menuBtn.setAttribute("aria-expanded", "false");
+      })
+   );
+}
+
+// Wait for intro animation to complete before allowing anchor scrolls
+function waitForIntroComplete(callback) {
+   const html = document.documentElement;
+   
+   // If not in intro state, run immediately
+   if (!html.classList.contains('intro')) {
+      callback();
+      return;
+   }
+   
+   // intro-content class is added 150ms after start, then main animation runs 900ms
+   // Wait for intro-content class, then wait full animation duration (900ms) + buffer
+   if (html.classList.contains('intro-content')) {
+      // intro-content already added, just wait for animation
+      setTimeout(callback, 1200);
+   } else {
+      // Wait for intro-content class to be added
+      const observer = new MutationObserver(() => {
+         if (html.classList.contains('intro-content')) {
+            observer.disconnect();
+            setTimeout(callback, 1200);
+         }
+      });
+      observer.observe(html, { attributes: true, attributeFilter: ['class'] });
+   }
+}
+
+// Ensure anchor links scroll correctly even during animations
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+   link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      if (href === '#' || href === '#top') return;
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) {
+         waitForIntroComplete(() => {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+         });
+      }
+   });
+});
