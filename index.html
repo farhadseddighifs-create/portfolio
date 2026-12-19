@@ -5,10 +5,22 @@
    <meta charset="UTF-8" />
    <meta name="viewport" content="width=device-width, initial-scale=1" />
    <title>Farhad — Architect</title>
+   <script>
+      // Open at the top instead of restoring a previous scroll position.
+      history.scrollRestoration = "manual";
+      if (location.hash) {
+         const url = new URL(location.href);
+         url.hash = "";
+         history.replaceState(history.state, "", url);
+      }
+      window.addEventListener("pageshow", () => {
+         window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      });
+   </script>
    <link rel="preconnect" href="https://fonts.googleapis.com" />
    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&family=Vazirmatn:wght@400;500;700&family=Markazi+Text:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&family=Vazirmatn:wght@400;500;700&family=Markazi+Text:wght@400;500;600&family=Montserrat:wght@800&display=swap"
       rel="stylesheet" />
    <link rel="stylesheet" href="architect.css" />
    <link rel="stylesheet" href="architect3.css" />
@@ -186,8 +198,36 @@
    </footer>
 
    <dialog id="projectDialog" aria-label="Project">
-      <div class="dlg-bar"><button type="button" class="dlg-close">Close</button></div>
       <div class="dlg-scroll">
+         <div class="dlg-bar">
+            <div class="wrap dlg-bar-inner">
+               <div class="dlg-brand">
+                  <svg class="dlg-logo" viewBox="0 0 920 700" aria-hidden="true">
+                     <polygon class="mk-main" points="87,290 254,190 254,594 87,594" />
+                     <polygon class="mk-main" points="666,190 833,290 833,594 666,594" />
+                     <polygon class="mk-door" points="126,110 139,110 139,670 126,670" />
+                     <polygon class="mk-door" points="781,110 794,110 794,670 781,670" />
+                     <polygon class="mk-door" points="280,68 293,68 293,670 280,670" />
+                     <polygon class="mk-door" points="628,68 641,68 641,670 628,670" />
+                     <polygon class="mk-door" points="170,84 195,84 195,579 170,579" />
+                     <polygon class="mk-door" points="725,84 750,84 750,579 725,579" />
+                     <polygon class="mk-door" points="51,619 280,619 280,631 51,631" />
+                     <polygon class="mk-door" points="641,619 870,619 870,631 641,631" />
+                     <polygon class="mk-door" points="4,280 460,10 915,280 903,300 578,110 578,638 342,638 342,110 18,300" />
+                     <polygon class="mk-light" points="403,218 450,218 450,260 403,260" />
+                     <polygon class="mk-light" points="470,218 517,218 517,260 470,260" />
+                     <polygon class="mk-light" points="403,280 450,280 450,322 403,322" />
+                     <polygon class="mk-light" points="470,280 517,280 517,322 470,322" />
+                  </svg>
+                  <span class="dlg-brand-label" lang="en">H &amp; S</span>
+               </div>
+               <button type="button" class="dlg-close" aria-label="Close project" title="Close project">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                     <path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5M16 8l4 4-4 4m4-4H9" />
+                  </svg>
+               </button>
+            </div>
+         </div>
          <div class="wrap dlg-body"></div>
       </div>
    </dialog>

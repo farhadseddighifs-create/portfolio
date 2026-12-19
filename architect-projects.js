@@ -1,7 +1,7 @@
 // Project data + rendering for architect.html (cards, detail dialog, drawings).
 const UI = {
-   en: { view: "View project", close: "Close", brief: "Brief", strategy: "Design strategy", drawings: "Drawings", sample: "Sample project", facts: ["Area", "Year", "Location", "Role", "Status"], jumpPlaceholder: "Go to a project ..." },
-   fa: { view: "مشاهدهٔ پروژه", close: "بستن", brief: "شرح پروژه", strategy: "راهبرد طراحی", drawings: "نقشه‌ها و ترسیم‌ها", sample: "پروژهٔ نمونه", facts: ["مساحت", "سال", "موقعیت", "نقش", "وضعیت"], jumpPlaceholder: "رفتن به پروژه ..." }
+   en: { view: "View project", close: "Close project", brief: "Brief", strategy: "Design strategy", drawings: "Drawings", sample: "Sample project", facts: ["Area", "Year", "Location", "Role", "Status"], jumpPlaceholder: "Go to a project ..." },
+   fa: { view: "مشاهدهٔ پروژه", close: "بستن پنجرهٔ پروژه", brief: "شرح پروژه", strategy: "راهبرد طراحی", drawings: "نقشه‌ها و ترسیم‌ها", sample: "پروژهٔ نمونه", facts: ["مساحت", "سال", "موقعیت", "نقش", "وضعیت"], jumpPlaceholder: "رفتن به پروژه ..." }
 };
 
 const W = (inner) => `<svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg" role="img">${inner}</svg>`;
@@ -103,6 +103,32 @@ const PROJECTS = [
          brief: ["تیم‌های طراحی تصمیم‌ها را در گفت‌وگوها و فایل‌های پراکنده گم می‌کنند. این ابزارها برای هر پروژه یک جا برای سوابق و تأییدها فراهم می‌کنند.", "ابتدا برای یک کافه ساخته شدند و سپس برای کار پروژه‌ای تعمیم یافتند."],
          strategy: ["ساختار داده ساده که هر کس بتواند ببیند و خروجی بگیرد.", "دسترسی بر اساس نقش تا کارفرما فقط آنچه لازم است ببیند.", "صفحه‌های سریع و ساده که روی موبایل در کارگاه کار کنند."]
       }
+   },
+   {
+      id: "villa-mansori", no: "P-05",
+      art: [
+         `<img src="./img/ground.webp">`,
+         `<img src="./img/livingroom.webp">`,
+         `<img src="./img/diningroom.webp">`
+      ],
+      en: {
+         title: "Private Villa Interior Design", type: "Residential · Interior architecture and documentation",
+         summary: "A comprehensive interior design project for a luxury villa in Abu Dhabi, with detailed layouts, materials and finishes across two floors.",
+         facts: ["Multiple floors", "2025", "Abu Dhabi, UAE", "Interior architect", "Documentation"],
+         captions: ["Ground and first floor layouts with room arrangement", "Living room layout & Elevation", "Dining area layout & Elevation"],
+         brief: ["A private villa project in Mohamed Bin Zayed City, Abu Dhabi, designed for maximum comfort and functionality. The project includes master bedrooms, multiple living areas, dining spaces, pantries, and bathrooms with coordinated material selections.", "Every space is detailed with architectural drawings showing layouts, elevations, and material specifications including porcelain tiles, wood veneers, carpets and stone finishes."],
+         strategy: ["Coordinated material palette across all spaces for visual continuity.", "Detailed technical documentation ensures precise execution of finishes and fixtures.", "Layouts optimized for circulation and functional zoning across multiple floors."],
+         pdfUrl: "./20251006-Private Villa Interior Design-Mr Al Mansori-Abu Dhabi-Reduce Size.pdf"
+      },
+      fa: {
+         title: "طراحی داخلی ویلای شخصی", type: "مسکونی · معماری داخلی و مستندسازی",
+         summary: "پروژهٔ جامع طراحی داخلی برای ویلایی لوکس در ابوظبی، با نقشه‌های دقیق، مصالح و تکمیل‌ها در دو طبقه.",
+         facts: ["چندین طبقه", "۱۴۰۳", "ابوظبی، امارات", "معمار داخلی", "مستندسازی"],
+         captions: ["نقشه‌های طبقهٔ پایین و فوقانی با آرایش اتاق‌ها", "مقطع نشان‌دهندهٔ گردش عمودی و ارتفاع سقف", "جزئیات نما با مشخصات مصالح"],
+         brief: ["پروژهٔ ویلای شخصی در شهر محمد بن زاید، ابوظبی، طراحی‌شده برای حداکثر راحت‌وری و کارآیی. این پروژه شامل اتاق‌های خواب اصلی، فضاهای نشیمن متعدد، فضاهای غذاخوری، آشپزخانه و حمام‌هایی است که با انتخاب مصالح هماهنگ شده‌اند.", "هر فضا با نقشه‌های معماری دقیقی تفصیل شده که نقشه‌ها، نما‌ها و مشخصات مصالح شامل سنگ چینی پورسلن، روکش چوب، فرش و تکمیل‌های سنگی را نشان می‌دهند."],
+         strategy: ["پالت مصالح هماهنگ در تمام فضاها برای تداوم بصری.", "مستندسازی فنی دقیق برای اجرای صحیح تکمیل‌ها و فیکسچرها.", "نقشه‌ها بهینه‌سازی‌شده برای گردش و تقسیم‌بندی عملکردی در چندین طبقه."],
+         pdfUrl: "./20251006-Private Villa Interior Design-Mr Al Mansori-Abu Dhabi-Reduce Size.pdf"
+      }
    }
 ];
 
@@ -132,7 +158,9 @@ function renderWorks() {
 function fillDialog() {
    const l = lang(), ui = UI[l], p = PROJECTS.find((x) => x.id === openId), t = p[l];
    const d = document.getElementById("projectDialog");
-   d.querySelector(".dlg-close").textContent = ui.close;
+   const close = d.querySelector(".dlg-close");
+   close.setAttribute("aria-label", ui.close);
+   close.title = ui.close;
    d.querySelector(".dlg-body").innerHTML = `
       <p class="project-no">${p.sample ? `<span class="badge">${ui.sample}</span> ` : ""}${p.no}</p>
       <h2>${t.title}</h2>
@@ -143,7 +171,8 @@ function fillDialog() {
       <div class="dlg-cols">
          <section><h3>${ui.brief}</h3>${t.brief.map((x) => `<p>${x}</p>`).join("")}</section>
          <section><h3>${ui.strategy}</h3><ul>${t.strategy.map((x) => `<li>${x}</li>`).join("")}</ul></section>
-      </div>`;
+      </div>
+      ${t.pdfUrl ? `<div class="dlg-pdf"><a href="${t.pdfUrl}" target="_blank" rel="noopener">📄 ${l === 'fa' ? 'دانلود سند معماری' : 'Download Document'}</a></div>` : ''}`;
 }
 
 function populateDropdown() {
