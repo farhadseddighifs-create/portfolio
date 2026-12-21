@@ -4,17 +4,18 @@
 <head>
    <meta charset="UTF-8" />
    <meta name="viewport" content="width=device-width, initial-scale=1" />
-   <title>Farhad — Architect</title>
+   <title data-i18n="pageTitle">Hooman Seddighi — Architect</title>
    <script>
-      // Open at the top instead of restoring a previous scroll position.
+      // Start at the top unless a link points to a portfolio section.
       history.scrollRestoration = "manual";
-      if (location.hash) {
+      const linksToSection = /^#(profile|works|approach|contact)$/.test(location.hash);
+      if (location.hash && !linksToSection) {
          const url = new URL(location.href);
          url.hash = "";
          history.replaceState(history.state, "", url);
       }
       window.addEventListener("pageshow", () => {
-         window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+         if (!linksToSection) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
       });
    </script>
    <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -102,98 +103,136 @@
       </div>
       <section class="hero">
          <div class="wrap">
-            <p class="eyebrow" data-i18n="heroEyebrow">Architect · Spatial Design · Digital Practice</p>
-            <h1 data-i18n="heroTitle">Space shaped by light, order and use.</h1>
-            <p class="lede" data-i18n="heroLede">I design buildings and interiors where every line has a reason. My work
-               sits between architecture and the digital tools that now shape how spaces are planned, shown and lived
-               in.</p>
-            <a class="link-arrow" href="#works"><span data-i18n="heroCta">View selected works</span> <span
-                  aria-hidden="true">→</span></a>
+            <p class="eyebrow" data-i18n="heroEyebrow">Architecture &amp; Interior Design</p>
+            <h1 data-i18n="heroTitle">Design starts with everyday life.</h1>
+            <p class="lede" data-i18n="heroLede">How does daylight move through a space? Where do people pass through,
+               pause, or spend time together? These are the questions that shape a design from the start.</p>
          </div>
       </section>
 
-      <section id="profile" class="block">
-         <div class="wrap grid-2">
-            <div>
-               <h2 data-i18n="profileTitle">Profile</h2>
-            </div>
-            <div class="prose">
-               <p data-i18n="profileP1">Farhad is an architect working on residential, hospitality and small civic
-                  projects. He begins with the site, the climate and the people who will use the space, and develops the
-                  form from those constraints.</p>
-               <p data-i18n="profileP2">Alongside design practice, he builds software tools for drawing review, client
-                  presentation and project coordination. This lets him test ideas quickly and present them clearly.</p>
-            </div>
-         </div>
-      </section>
-
-      <section id="works" class="block block--tinted">
-         <div class="wrap">
-
-            <div class="section-head">
-               <h2 data-i18n="worksTitle">Selected Works</h2>
-               <div class="works-jump">
-                  <button id="worksJump" class="dropdown-btn" aria-haspopup="listbox" aria-expanded="false"
-                     aria-label="Go to a project">
-                     <span class="dropdown-label" data-i18n="jumpPlaceholder">Go to a project</span>
-                     <svg class="dropdown-arrow" width="16" height="16" viewBox="0 0 16 16" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polygon points="6 4 10 17 14 4 10 8" style="fill: var(--bronze); stroke: var(--bronze)">
-                        </polygon>
+      <div class="portfolio-frame">
+         <div class="portfolio-sheet">
+            <details id="profile" class="portfolio-panel" name="portfolio">
+               <summary class="panel-summary">
+                  <h2 class="panel-heading">
+                     <bdi class="panel-index" aria-hidden="true">01</bdi>
+                     <svg class="panel-drawing" viewBox="0 0 120 64" aria-hidden="true" focusable="false">
+                        <path class="panel-guide" d="M9 49h102M20 9v48m80-48v48M15 54l10-10m70 10 10-10" />
+                        <path d="M20 49V22l40-10 40 10v27M27 49V27l33-8 33 8v22M51 49V32h18v17M35 30h9v9h-9zm41 0h9v9h-9z" />
                      </svg>
-                  </button>
-                  <ul id="worksDropdown" class="dropdown-list" role="listbox" hidden></ul>
+                     <span class="panel-label" data-i18n="profileTitle">Profile</span>
+                     <span class="panel-icon" aria-hidden="true"></span>
+                  </h2>
+               </summary>
+               <div class="panel-content">
+                  <div class="prose">
+                     <p data-i18n="profileP1">I work across architecture and interiors, from early concepts through design
+                        development and construction drawings. I’m especially interested in the point where an idea becomes a
+                        set of practical decisions: how spaces connect, which materials to use, and how elements fit together.</p>
+                     <p data-i18n="profileP2">Drawings and digital models help clients and project teams compare options and
+                        make informed decisions before construction begins.</p>
+                  </div>
                </div>
-            </div>
+            </details>
 
-            <div id="worksList" class="works-list"></div>
-         </div>
-      </section>
+            <details id="works" class="portfolio-panel" name="portfolio">
+               <summary class="panel-summary">
+                  <h2 class="panel-heading">
+                     <bdi class="panel-index" aria-hidden="true">02</bdi>
+                     <svg class="panel-drawing" viewBox="0 0 120 64" aria-hidden="true" focusable="false">
+                        <path class="panel-guide" d="M10 50h100M17 51V12m-4 5h95m-10-5v43m-4-1 8-8" />
+                        <path d="M29 17h69v33H29V17zm24 0v13H29m24 20V38m0 5a5 5 0 0 1 5-5h-5m24 12V30h21M63 17v13h6" />
+                     </svg>
+                     <span class="panel-label" data-i18n="worksTitle">Selected Works</span>
+                     <span class="panel-icon" aria-hidden="true"></span>
+                  </h2>
+               </summary>
+               <div class="panel-content">
+                  <div class="panel-toolbar">
+                     <div class="works-jump">
+                        <button id="worksJump" class="dropdown-btn" aria-haspopup="listbox" aria-expanded="false"
+                           aria-label="Go to a project">
+                           <span class="dropdown-label" data-i18n="jumpPlaceholder">Go to a project</span>
+                           <svg class="dropdown-arrow" width="16" height="16" viewBox="0 0 16 16" stroke-linecap="round"
+                              stroke-linejoin="round">
+                              <polygon points="6 4 10 17 14 4 10 8" style="fill: var(--bronze); stroke: var(--bronze)">
+                              </polygon>
+                           </svg>
+                        </button>
+                        <ul id="worksDropdown" class="dropdown-list" role="listbox" hidden></ul>
+                     </div>
+                  </div>
 
-      <section id="approach" class="block">
-         <div class="wrap">
-            <div class="section-head">
-               <h2 data-i18n="approachTitle">Approach</h2>
-            </div>
-            <ol class="steps">
-               <li><span class="step-no">i</span>
-                  <h3 data-i18n="s1Title">Read the site</h3>
-                  <p data-i18n="s1Text">Climate, context, access and the brief are studied before any form is drawn.</p>
-               </li>
-               <li><span class="step-no">ii</span>
-                  <h3 data-i18n="s2Title">Test the idea</h3>
-                  <p data-i18n="s2Text">Massing, light and circulation are tested in simple models and digital studies.
-                  </p>
-               </li>
-               <li><span class="step-no">iii</span>
-                  <h3 data-i18n="s3Title">Document with precision</h3>
-                  <p data-i18n="s3Text">Drawings and specifications are kept consistent so that what is built matches
-                     what was designed.</p>
-               </li>
-            </ol>
-         </div>
-      </section>
+                  <div id="worksList" class="works-list"></div>
+               </div>
+            </details>
 
-      <section id="contact" class="block block--dark">
-         <div class="wrap grid-2">
-            <div>
-               <h2 data-i18n="contactTitle">Contact</h2>
-            </div>
-            <div class="prose">
-               <p data-i18n="contactText">For commissions, collaborations or a conversation about a project, get in
-                  touch.</p>
-               <p class="contact-line"><span data-i18n="contactEmailLabel">Email</span> <a
-                     href="mailto:name@example.com">hoomanseddighi721@gmail.com</a></p>
-               <p class="contact-line"><span data-i18n="contactCityLabel">Based in</span> <span
-                     data-i18n="contactCity">MASHHAD</span></p>
-            </div>
+            <details id="approach" class="portfolio-panel" name="portfolio">
+               <summary class="panel-summary">
+                  <h2 class="panel-heading">
+                     <bdi class="panel-index" aria-hidden="true">03</bdi>
+                     <svg class="panel-drawing" viewBox="0 0 120 64" aria-hidden="true" focusable="false">
+                        <path class="panel-guide" d="M10 51h100M24 14v43m37-47v47m37-43v43" />
+                        <path d="M13 48h22V35H13zm37 0h22V28H50zm37 0h22V19H87zM13 35l11-6 11 6m15-7 11-6 11 6m15-9 11-6 11 6M19 54h10m27 0h10m27 0h10" />
+                     </svg>
+                     <span class="panel-label" data-i18n="approachTitle">Approach</span>
+                     <span class="panel-icon" aria-hidden="true"></span>
+                  </h2>
+               </summary>
+               <div class="panel-content">
+                  <ol class="steps">
+                     <li><span class="step-no">i</span>
+                        <h3 data-i18n="s1Title">Understand the site and the brief</h3>
+                        <p data-i18n="s1Text">Design begins with a close look at the site, its daylight and access, and how
+                           people will use the space. Conversations with the client help clarify what needs to change and what
+                           is worth keeping.</p>
+                     </li>
+                     <li><span class="step-no">ii</span>
+                        <h3 data-i18n="s2Title">Compare design options</h3>
+                        <p data-i18n="s2Text">Plans, sketches, and models make it possible to compare alternatives. Testing
+                           two positions for a window, for example, shows how each affects daylight, views, and furniture
+                           layout.</p>
+                     </li>
+                     <li><span class="step-no">iii</span>
+                        <h3 data-i18n="s3Title">Prepare the design for construction</h3>
+                        <p data-i18n="s3Text">Construction drawings and details show the team what to build, which dimensions
+                           and materials to use, and how elements meet.</p>
+                     </li>
+                  </ol>
+               </div>
+            </details>
+
+            <details id="contact" class="portfolio-panel" name="portfolio">
+               <summary class="panel-summary">
+                  <h2 class="panel-heading">
+                     <bdi class="panel-index" aria-hidden="true">04</bdi>
+                     <svg class="panel-drawing" viewBox="0 0 120 64" aria-hidden="true" focusable="false">
+                        <path class="panel-guide" d="M12 49h96M34 9v48m52-48v48M29 54l10-10m42 10 10-10" />
+                        <path d="M34 49V16h52v33M40 49V22h40v27m-32 0V28h24v21m-10-11v3m-20 8-10 7h56l-10-7" />
+                     </svg>
+                     <span class="panel-label" data-i18n="contactTitle">Contact</span>
+                     <span class="panel-icon" aria-hidden="true"></span>
+                  </h2>
+               </summary>
+               <div class="panel-content">
+                  <div class="prose">
+                     <p data-i18n="contactText">If you’re planning a project or looking to collaborate on architecture or
+                        interiors, I’d be glad to hear from you. A short email about the project or the kind of collaboration
+                        you have in mind is a good place to start.</p>
+                     <p class="contact-line"><span data-i18n="contactEmailLabel">Email</span> <a dir="ltr"
+                           href="mailto:hoomanseddighi721@gmail.com">hoomanseddighi721@gmail.com</a></p>
+                     <p class="contact-line"><span data-i18n="contactCityLabel">Based in</span> <span
+                           data-i18n="contactCity">Mashhad</span></p>
+                  </div>
+               </div>
+            </details>
          </div>
-      </section>
+      </div>
    </main>
 
    <footer class="site-footer">
       <div class="wrap">
-         <p>&copy; 2026 Hooman. <span data-i18n="footer">All rights reserved.</span></p>
+         <p>&copy; 2026 <span data-i18n="ownerName">Hooman Seddighi</span>. <span data-i18n="footer">All rights reserved.</span></p>
       </div>
    </footer>
 
@@ -234,7 +273,6 @@
 
    <script src="architect-projects.js"></script>
    <script src="architect.js"></script>
-   <script src="architect-fx.js"></script>
    <script src="architect-intro.js"></script>
 </body>
 

@@ -1,16 +1,17 @@
-// Language switch for architect.html (EN / FA). Default: English.
+// Language switch for the portfolio (EN / FA). Default: English.
 const STRINGS = {
    en: {
+      pageTitle: "Hooman Seddighi — Architect",
+      ownerName: "Hooman Seddighi",
       brandName: "HOOMAN",
        brandSub: "Architecture",
       navProfile: "Profile", navWorks: "Selected Works", navApproach: "Approach", navContact: "Contact",
-      heroEyebrow: "Architect · Spatial Design · Digital Practice",
-      heroTitle: "Space shaped by light, order and use.",
-      heroLede: "I design buildings and interiors where every line has a reason. My work sits between architecture and the digital tools that now shape how spaces are planned, shown and lived in.",
-      heroCta: "View selected works",
+      heroEyebrow: "Architecture & Interior Design",
+      heroTitle: "Design starts with everyday life.",
+      heroLede: "How does daylight move through a space? Where do people pass through, pause, or spend time together? These are the questions that shape a design from the start.",
       profileTitle: "Profile",
-      profileP1: "Farhad is an architect working on residential, hospitality and small civic projects. He begins with the site, the climate and the people who will use the space, and develops the form from those constraints.",
-      profileP2: "Alongside design practice, he builds software tools for drawing review, client presentation and project coordination. This lets him test ideas quickly and present them clearly.",
+      profileP1: "I work across architecture and interiors, from early concepts through design development and construction drawings. I’m especially interested in the point where an idea becomes a set of practical decisions: how spaces connect, which materials to use, and how elements fit together.",
+      profileP2: "Drawings and digital models help clients and project teams compare options and make informed decisions before construction begins.",
       worksTitle: "Selected Works",
       p1Title: "Courtyard House", p1Type: "Residential · Concept to construction documents",
       p1Text: "A single-storey house organised around a shaded courtyard. Openings are sized to the prevailing winds and the sun path, giving cross ventilation without mechanical cooling.",
@@ -19,12 +20,12 @@ const STRINGS = {
       p3Title: "Digital Project Tools", p3Type: "Software · Coordination and presentation",
       p3Text: "Web applications for menu, order and project records, built with clear data structures and role-based access, so design teams can track decisions in one place.",
       approachTitle: "Approach",
-      s1Title: "Read the site", s1Text: "Climate, context, access and the brief are studied before any form is drawn.",
-      s2Title: "Test the idea", s2Text: "Massing, light and circulation are tested in simple models and digital studies.",
-      s3Title: "Document with precision", s3Text: "Drawings and specifications are kept consistent so that what is built matches what was designed.",
+      s1Title: "Understand the site and the brief", s1Text: "Design begins with a close look at the site, its daylight and access, and how people will use the space. Conversations with the client help clarify what needs to change and what is worth keeping.",
+      s2Title: "Compare design options", s2Text: "Plans, sketches, and models make it possible to compare alternatives. Testing two positions for a window, for example, shows how each affects daylight, views, and furniture layout.",
+      s3Title: "Prepare the design for construction", s3Text: "Construction drawings and details show the team what to build, which dimensions and materials to use, and how elements meet.",
       contactTitle: "Contact",
-      contactText: "For commissions, collaborations or a conversation about a project, get in touch.",
-      contactEmailLabel: "Email", contactCityLabel: "Based in", contactCity: "Tehran",
+      contactText: "If you’re planning a project or looking to collaborate on architecture or interiors, I’d be glad to hear from you. A short email about the project or the kind of collaboration you have in mind is a good place to start.",
+      contactEmailLabel: "Email", contactCityLabel: "Based in", contactCity: "Mashhad",
       footer: "All rights reserved.",
       caseBadge: "Sample project", caseTitle: "Hillside Studio House", caseType: "Residential · Concept, design development, documentation",
       caseText: "The house steps down the slope in three levels. Living spaces open to a south-facing terrace, while a shaded courtyard at the centre draws air through the house in summer. Thermal mass in the walls holds the day's heat, and the timber roof is detailed for a single construction sequence.",
@@ -32,17 +33,18 @@ const STRINGS = {
       factLoc: "Location", factLocVal: "Northern slope, Tehran", factRole: "Role", factRoleVal: "Lead architect"
    },
    fa: {
+      pageTitle: "هومن صدیقی — معمار",
+      ownerName: "هومن صدیقی",
       brandName: "هومن",
        brandSub: "معماری",
-      navProfile: "معرفی", navWorks: "آثار منتخب", navApproach: "رویکرد", navContact: "تماس",
-      heroEyebrow: "معمار · طراحی فضا · تمرین دیجیتال",
-      heroTitle: "فضایی که با نور، نظم و کاربرد شکل می‌گیرد.",
-      heroLede: "من ساختمان و فضای داخلی را طراحی می‌کنم که هر خط آن دلیلی دارد. کارم در میانهٔ معماری و ابزارهای دیجیتالی است که امروز برنامه‌ریزی، نمایش و تجربهٔ فضا را شکل می‌دهند.",
-      heroCta: "مشاهدهٔ آثار منتخب",
+      navProfile: "معرفی", navWorks: "آثار برگزیده", navApproach: "رویکرد", navContact: "تماس",
+      heroEyebrow: "معماری و طراحی داخلی",
+      heroTitle: "طراحی از زندگی روزمره شروع می‌شود.",
+      heroLede: "نور در طول روز چطور در فضا تغییر می‌کند؟ افراد از چه مسیری عبور می‌کنند و کجا مکث می‌کنند یا کنار هم وقت می‌گذرانند؟ این پرسش‌ها نقطهٔ شروع طراحی‌اند.",
       profileTitle: "معرفی",
-      profileP1: "فرهاد معمار است و روی پروژه‌های مسکونی، پذیرایی و کوچک‌مقیاس شهری کار می‌کند. او از زمین، اقلیم و افرادی که از فضا استفاده می‌کنند شروع می‌کند و فرم را از همین محدودیت‌ها می‌سازد.",
-      profileP2: "او در کنار طراحی، ابزارهای نرم‌افزاری برای بازبینی نقشه‌ها، ارائه به کارفرما و هماهنگی پروژه می‌سازد. این کار به او کمک می‌کند ایده‌ها را سریع بیازماید و روشن ارائه کند.",
-      worksTitle: "آثار منتخب",
+      profileP1: "در زمینهٔ معماری و طراحی داخلی کار می‌کنم؛ از شکل‌گیری ایدهٔ اولیه تا توسعهٔ طرح و تهیهٔ نقشه‌ها و جزئیات اجرایی. بخش مورد علاقه‌ام جایی است که ایده به تصمیم‌های مشخص تبدیل می‌شود: فضاها چطور به هم راه پیدا کنند، چه مصالحی به کار برود و اجزا چطور به هم متصل شوند.",
+      profileP2: "نقشه‌ها و مدل‌های دیجیتال به کارفرما و تیم پروژه کمک می‌کنند تفاوت گزینه‌ها را ببینند و پیش از اجرا دربارهٔ طرح و جزئیات آن تصمیم بگیرند.",
+      worksTitle: "آثار برگزیده",
       p1Title: "خانهٔ حیاط‌دار", p1Type: "مسکونی · از ایده تا نقشه‌های اجرایی",
       p1Text: "خانه‌ای یک‌طبقه که گرد حیاطی سایه‌دار سازمان یافته است. بازشوها بر اساس بادهای غالب و مسیر خورشید اندازه‌گذاری شده‌اند و تهویهٔ طبیعی بدون سرمایش مکانیکی فراهم می‌کنند.",
       p2Title: "طراحی داخلی کافهٔ محله", p2Type: "پذیرایی · معماری داخلی",
@@ -50,12 +52,12 @@ const STRINGS = {
       p3Title: "ابزارهای دیجیتال پروژه", p3Type: "نرم‌افزار · هماهنگی و ارائه",
       p3Text: "برنامه‌های وب برای ثبت منو، سفارش و اطلاعات پروژه، با ساختار داده روشن و دسترسی بر اساس نقش، تا تیم طراحی تصمیم‌ها را در یک جا پیگیری کند.",
       approachTitle: "رویکرد",
-      s1Title: "خواندن زمین", s1Text: "پیش از ترسیم هر فرمی، اقلیم، بستر، دسترسی و برنامهٔ کارفرما بررسی می‌شود.",
-      s2Title: "آزمودن ایده", s2Text: "حجم، نور و گردش فضا در مدل‌های ساده و مطالعات دیجیتال آزموده می‌شوند.",
-      s3Title: "مستندسازی دقیق", s3Text: "نقشه‌ها و مشخصات فنی هماهنگ نگه داشته می‌شوند تا آنچه ساخته می‌شود همان باشد که طراحی شده است.",
+      s1Title: "شناخت محل و نیازهای پروژه", s1Text: "طراحی با شناخت شرایط محل، نور طبیعی، مسیرهای دسترسی و شیوهٔ استفاده از فضا آغاز می‌شود. گفت‌وگو با کارفرما روشن می‌کند چه چیزی باید تغییر کند و چه چیزی ارزش حفظ کردن دارد.",
+      s2Title: "مقایسهٔ گزینه‌های طراحی", s2Text: "گزینه‌ها با کمک پلان، اسکیس و مدل با هم مقایسه می‌شوند. برای نمونه، مقایسهٔ دو موقعیت برای یک پنجره نشان می‌دهد که هر انتخاب چه اثری بر نور اتاق، دید به بیرون و چیدمان مبلمان دارد.",
+      s3Title: "آماده‌کردن طرح برای اجرا", s3Text: "نقشه‌ها و جزئیات اجرایی مشخص می‌کنند چه چیزی، با چه ابعادی و از چه مصالحی ساخته شود و اجزا در محل اتصال چگونه به هم برسند.",
       contactTitle: "تماس",
-      contactText: "برای سفارش پروژه، همکاری یا گفت‌وگو دربارهٔ یک طرح، با من در تماس باشید.",
-      contactEmailLabel: "ایمیل", contactCityLabel: "محل فعالیت", contactCity: "تهران",
+      contactText: "اگر پروژه‌ای در دست بررسی دارید یا به دنبال همکاری در زمینهٔ معماری و طراحی داخلی هستید، خوشحال می‌شوم درباره‌اش گفت‌وگو کنیم. برای شروع، کافی است در ایمیل چند خط دربارهٔ پروژه یا نوع همکاری مدنظرتان بنویسید.",
+      contactEmailLabel: "ایمیل", contactCityLabel: "محل فعالیت", contactCity: "مشهد",
       footer: "کلیه حقوق محفوظ است.",
       caseBadge: "پروژهٔ نمونه", caseTitle: "خانهٔ استودیویی بر دامنه", caseType: "مسکونی · مفهوم، توسعهٔ طرح و مستندسازی",
       caseText: "خانه پله‌پله در امتداد شیب زمین و در سه تراز ساخته می‌شود. فضاهای زندگی به تراس جنوبی باز می‌شوند و حیاط سایهٔ مرکزی در تابستان هوا را از میان خانه عبور می‌دهد. جرم حرارتی دیوارها گرمای روز را نگه می‌دارد و سقف چوبی برای یک توالی اجرایی واحد جزئیات شده است.",
@@ -111,44 +113,152 @@ if (menuBtn && siteNav) {
    );
 }
 
-// Wait for intro animation to complete before allowing anchor scrolls
-function waitForIntroComplete(callback) {
-   const html = document.documentElement;
-   
-   // If not in intro state, run immediately
-   if (!html.classList.contains('intro')) {
-      callback();
-      return;
-   }
-   
-   // intro-content class is added 150ms after start, then main animation runs 900ms
-   // Wait for intro-content class, then wait full animation duration (900ms) + buffer
-   if (html.classList.contains('intro-content')) {
-      // intro-content already added, just wait for animation
-      setTimeout(callback, 1200);
-   } else {
-      // Wait for intro-content class to be added
-      const observer = new MutationObserver(() => {
-         if (html.classList.contains('intro-content')) {
-            observer.disconnect();
-            setTimeout(callback, 1200);
-         }
-      });
-      observer.observe(html, { attributes: true, attributeFilter: ['class'] });
-   }
+// Drawing bays use native details/summary for pointer and keyboard input.
+const portfolioPanels = [...document.querySelectorAll("details.portfolio-panel")];
+const stickyHeader = document.querySelector(".site-header");
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const panelFromHash = (hash) => portfolioPanels.find((panel) => `#${panel.id}` === hash);
+
+function closeOtherPanel(next) {
+   const previous = portfolioPanels.find((panel) => panel.open && panel !== next);
+   if (!previous) return false;
+   previous.open = false;
+   return true;
 }
 
-// Ensure anchor links scroll correctly even during animations
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-   link.addEventListener('click', (e) => {
-      const href = link.getAttribute('href');
-      if (href === '#' || href === '#top') return;
-      e.preventDefault();
-      const target = document.querySelector(href);
-      if (target) {
-         waitForIntroComplete(() => {
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-         });
+function headerHeight() {
+   return stickyHeader?.getBoundingClientRect().height ?? 0;
+}
+
+function scrollToPanel(panel, behavior) {
+   const top = window.scrollY + panel.getBoundingClientRect().top - headerHeight();
+   window.scrollTo({ top, behavior });
+}
+
+let finishPanelGrowth;
+
+function growPanel(panel) {
+   if (reduceMotion.matches || !panel.animate || !CSS.supports("clip-path", "inset(0 round 3px)")) return;
+
+   const heading = panel.querySelector(".panel-heading");
+   const content = panel.querySelector(".panel-content");
+   const base = panel.getBoundingClientRect();
+   const face = heading.getBoundingClientRect();
+   const sheet = content.getBoundingClientRect();
+   if (!face.width || !sheet.height) return;
+
+   // Grow only the first screenful of long sections; their full layout is already in place.
+   const drop = sheet.top - face.top;
+   const depth = Math.min(sheet.height, window.innerHeight * .6);
+   const layer = document.createElement("div");
+   layer.className = "panel-growth";
+   layer.setAttribute("aria-hidden", "true");
+   layer.inert = true;
+   const copy = heading.cloneNode(true);
+   const left = face.left - sheet.left;
+   const right = sheet.right - face.right;
+   Object.assign(layer.style, {
+      left: `${sheet.left - base.left}px`, top: `${face.top - base.top}px`,
+      width: `${sheet.width}px`, height: `${drop + depth}px`
+   });
+   Object.assign(copy.style, { left: `${left}px`, width: `${face.width}px`, height: `${face.height}px` });
+   layer.append(copy);
+   panel.classList.add("is-expanding");
+   panel.append(layer);
+
+   const duration = 550;
+   const easing = "cubic-bezier(.25, .72, .25, 1)";
+   const growth = layer.animate([
+      { clipPath: `inset(0 ${right}px ${drop + depth - face.height}px ${left}px round 3px)` },
+      { clipPath: `inset(${drop}px 0 0 0 round 0px)` }
+   ], { duration, easing, fill: "both" });
+   const animations = [growth,
+      copy.animate([{ transform: "translateY(0)" }, { transform: `translateY(${drop}px)` }], { duration, easing }),
+      copy.animate([{ opacity: 1 }, { opacity: 0 }], { duration: duration * .58, easing: "ease-in", fill: "both" }),
+      layer.animate([{ opacity: 1 }, { opacity: 1, offset: .42 }, { opacity: 0 }], { duration, fill: "both" }),
+      content.animate([{ opacity: 0 }, { opacity: 0, offset: .28 }, { opacity: 1, offset: .86 }, { opacity: 1 }], { duration })
+   ];
+
+   function finish() {
+      finishPanelGrowth = undefined;
+      growth.onfinish = null;
+      animations.forEach((animation) => animation.cancel());
+      layer.remove();
+      panel.classList.remove("is-expanding");
+      content.removeEventListener("focusin", finish);
+      content.removeEventListener("pointerdown", finish);
+   }
+   finishPanelGrowth = finish;
+   growth.onfinish = finish;
+   content.addEventListener("focusin", finish);
+   content.addEventListener("pointerdown", finish);
+}
+
+function openPanel(panel, animate = true) {
+   if (panel.open) return false;
+   finishPanelGrowth?.();
+   const switched = closeOtherPanel(panel);
+   panel.open = true;
+   if (animate) growPanel(panel);
+   return switched;
+}
+
+window.addEventListener("resize", () => finishPanelGrowth?.());
+reduceMotion.addEventListener?.("change", () => finishPanelGrowth?.());
+document.querySelectorAll(".lang button").forEach((button) => {
+   button.addEventListener("click", () => finishPanelGrowth?.());
+});
+
+portfolioPanels.forEach((panel) => {
+   const summary = panel.querySelector("summary");
+   summary.addEventListener("click", (event) => {
+      if (event.defaultPrevented) return;
+      if (panel.open) {
+         finishPanelGrowth?.();
+         return; // Native summary activation closes it.
       }
+      event.preventDefault();
+      if (!openPanel(panel)) return;
+      requestAnimationFrame(() => {
+         if (!panel.open) return;
+         const { top, bottom } = summary.getBoundingClientRect();
+         if (top < headerHeight() || bottom > window.innerHeight) scrollToPanel(panel, "instant");
+      });
    });
 });
+
+function waitForIntroComplete(callback) {
+   const root = document.documentElement;
+   if (!root.classList.contains("intro")) return callback();
+   const observer = new MutationObserver(() => {
+      if (root.classList.contains("intro")) return;
+      observer.disconnect();
+      callback();
+   });
+   observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+}
+
+function openFromLink(panel, focusHeading = false) {
+   waitForIntroComplete(() => {
+      openPanel(panel, focusHeading);
+      if (focusHeading) panel.querySelector("summary").focus({ preventScroll: true });
+      scrollToPanel(panel, focusHeading && !reduceMotion.matches ? "smooth" : "instant");
+   });
+}
+
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+   const panel = panelFromHash(link.getAttribute("href"));
+   if (!panel) return;
+   link.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      openFromLink(panel, true);
+   });
+});
+
+function openHashPanel() {
+   const panel = panelFromHash(location.hash);
+   if (panel) openFromLink(panel);
+}
+window.addEventListener("pageshow", openHashPanel);
+window.addEventListener("hashchange", openHashPanel);

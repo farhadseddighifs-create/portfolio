@@ -118,7 +118,7 @@ const PROJECTS = [
          captions: ["Ground and first floor layouts with room arrangement", "Living room layout & Elevation", "Dining area layout & Elevation"],
          brief: ["A private villa project in Mohamed Bin Zayed City, Abu Dhabi, designed for maximum comfort and functionality. The project includes master bedrooms, multiple living areas, dining spaces, pantries, and bathrooms with coordinated material selections.", "Every space is detailed with architectural drawings showing layouts, elevations, and material specifications including porcelain tiles, wood veneers, carpets and stone finishes."],
          strategy: ["Coordinated material palette across all spaces for visual continuity.", "Detailed technical documentation ensures precise execution of finishes and fixtures.", "Layouts optimized for circulation and functional zoning across multiple floors."],
-         pdfUrl: "./20251006-Private Villa Interior Design-Mr Al Mansori-Abu Dhabi-Reduce Size.pdf"
+         pdfUrl: "./img/20251006-Private Villa Interior Design-Mr Al Mansori-Abu Dhabi-Reduce Size.pdf"
       },
       fa: {
          title: "طراحی داخلی ویلای شخصی", type: "مسکونی · معماری داخلی و مستندسازی",
@@ -127,7 +127,7 @@ const PROJECTS = [
          captions: ["نقشه‌های طبقهٔ پایین و فوقانی با آرایش اتاق‌ها", "مقطع نشان‌دهندهٔ گردش عمودی و ارتفاع سقف", "جزئیات نما با مشخصات مصالح"],
          brief: ["پروژهٔ ویلای شخصی در شهر محمد بن زاید، ابوظبی، طراحی‌شده برای حداکثر راحت‌وری و کارآیی. این پروژه شامل اتاق‌های خواب اصلی، فضاهای نشیمن متعدد، فضاهای غذاخوری، آشپزخانه و حمام‌هایی است که با انتخاب مصالح هماهنگ شده‌اند.", "هر فضا با نقشه‌های معماری دقیقی تفصیل شده که نقشه‌ها، نما‌ها و مشخصات مصالح شامل سنگ چینی پورسلن، روکش چوب، فرش و تکمیل‌های سنگی را نشان می‌دهند."],
          strategy: ["پالت مصالح هماهنگ در تمام فضاها برای تداوم بصری.", "مستندسازی فنی دقیق برای اجرای صحیح تکمیل‌ها و فیکسچرها.", "نقشه‌ها بهینه‌سازی‌شده برای گردش و تقسیم‌بندی عملکردی در چندین طبقه."],
-         pdfUrl: "./20251006-Private Villa Interior Design-Mr Al Mansori-Abu Dhabi-Reduce Size.pdf"
+         pdfUrl: "./img/20251006-Private Villa Interior Design-Mr Al Mansori-Abu Dhabi-Reduce Size.pdf"
       }
    }
 ];
