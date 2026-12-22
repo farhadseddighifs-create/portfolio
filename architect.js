@@ -1,7 +1,7 @@
 // Language switch for the portfolio (EN / FA). Default: English.
 const STRINGS = {
    en: {
-      pageTitle: "Hooman Seddighi — Architect",
+      pageTitle: "H & S — Architect",
       ownerName: "Hooman Seddighi",
       brandName: "HOOMAN",
        brandSub: "Architecture",
@@ -33,14 +33,14 @@ const STRINGS = {
       factLoc: "Location", factLocVal: "Northern slope, Tehran", factRole: "Role", factRoleVal: "Lead architect"
    },
    fa: {
-      pageTitle: "هومن صدیقی — معمار",
+      pageTitle: "H & S — Architect",
       ownerName: "هومن صدیقی",
       brandName: "هومن",
        brandSub: "معماری",
       navProfile: "معرفی", navWorks: "آثار برگزیده", navApproach: "رویکرد", navContact: "تماس",
       heroEyebrow: "معماری و طراحی داخلی",
-      heroTitle: "طراحی از زندگی روزمره شروع می‌شود.",
-      heroLede: "نور در طول روز چطور در فضا تغییر می‌کند؟ افراد از چه مسیری عبور می‌کنند و کجا مکث می‌کنند یا کنار هم وقت می‌گذرانند؟ این پرسش‌ها نقطهٔ شروع طراحی‌اند.",
+      heroTitle: "طراحی بر پایهٔ کاوشگریِ زیست‌محیطی و انسانی",
+      heroLede: "فرآیند طراحی ما از شناختِ دقیقِ زیستِ روزمره آغاز می‌شود. ما با واکاویِ پویاییِ نور در فضا، مسیرهای رفت‌وآمدِ ساکنان و نقاطِ پیوند و آرامش، به دنبال خلق فضاهایی هستیم که علاوه بر کارکرد، با نیازهای انسانی هم‌راستا باشند. این پرسش‌ها، هستهٔ مرکزیِ هر پروژهٔ ما را می‌سازند.",
       profileTitle: "معرفی",
       profileP1: "در زمینهٔ معماری و طراحی داخلی کار می‌کنم؛ از شکل‌گیری ایدهٔ اولیه تا توسعهٔ طرح و تهیهٔ نقشه‌ها و جزئیات اجرایی. بخش مورد علاقه‌ام جایی است که ایده به تصمیم‌های مشخص تبدیل می‌شود: فضاها چطور به هم راه پیدا کنند، چه مصالحی به کار برود و اجزا چطور به هم متصل شوند.",
       profileP2: "نقشه‌ها و مدل‌های دیجیتال به کارفرما و تیم پروژه کمک می‌کنند تفاوت گزینه‌ها را ببینند و پیش از اجرا دربارهٔ طرح و جزئیات آن تصمیم بگیرند.",

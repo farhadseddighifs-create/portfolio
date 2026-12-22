@@ -97,13 +97,23 @@
   --sun-core: rgba(255, 240, 205, .95);
   --sun-glow: rgba(240, 190, 110, .60);
 }
-
 .m-color .hero {
+  background:
+     radial-gradient(400px 333px at 50% 0%, var(--sun-core), transparent 80%),
+     radial-gradient(800px 500px at 50% 5%, var(--sun-glow), transparent 85%),
+     linear-gradient(180deg, rgba(255,255,255,.55), transparent);
+}
+/* .m-color .hero {
   background:
      radial-gradient(600px 500px at 50% 0%, var(--sun-core), transparent 80%),
      radial-gradient(1200px 700px at 50% 5%, var(--sun-glow), transparent 85%),
      linear-gradient(180deg, rgba(255,255,255,.55), transparent);
-}
+***************************************************************
+     background:
+     radial-gradient(240px 200px at 50% 0%, var(--sun-core), transparent 80%),
+     radial-gradient(480px 280px at 50% 5%, var(--sun-glow), transparent 85%),
+     linear-gradient(180deg, rgba(255,255,255,.55), transparent);
+} */
 
 .m-color .eyebrow,
 .m-color .project-no {

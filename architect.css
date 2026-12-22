@@ -352,6 +352,7 @@ html[lang="fa"] .lang::before {
    font-size: 1.1rem;
    color: var(--muted);
    max-width: 580px;
+   text-align: justify;
 }
 
 .link-arrow {
@@ -448,8 +449,9 @@ html[lang="fa"] .lang::before {
 
 @media (hover: hover) {
    .portfolio-panel:not([open]) > .panel-summary:hover > .panel-heading {
-      background: linear-gradient(#fffdf6, #edeee2);
+      transform: translateY(2px);
       border-color: #9ba999;
+      box-shadow: 0 3px transparent, 0 5px 7px -3px transparent, inset 0 3px 7px rgba(38, 53, 47, .3);
    }
 }
 
@@ -602,6 +604,10 @@ html[lang="fa"] .portfolio-panel {
    max-inline-size: 45rem;
 }
 
+:is(#profile, #contact) > .panel-content > .prose {
+   margin-inline: auto;
+}
+
 .panel-content .prose p:last-child,
 #works .work:last-child {
    margin-block-end: 0;
@@ -650,6 +656,11 @@ html[lang="fa"] .portfolio-panel {
 @media (prefers-reduced-motion: no-preference) {
    .panel-heading {
       transition: box-shadow 160ms ease-out, border-color 160ms ease-out;
+   }
+
+   /* Reset the hover offset immediately on opening so growPanel measures the settled face. */
+   .portfolio-panel:not([open]) > .panel-summary > .panel-heading {
+      transition-property: box-shadow, border-color, transform;
    }
 
    .panel-icon::before {
@@ -923,14 +934,38 @@ h2 {
 }
 
 /* Contact */
+#contact > .panel-content,
+#contact > .panel-growth {
+   background: #384f44;
+}
+
+#contact > .panel-content > .prose {
+   text-align: center;
+}
+
+#contact > .panel-content .prose p {
+   color: #faf7ed;
+}
+
+#contact > .panel-content .contact-line span {
+   color: #d2dfd3;
+}
+
+#contact > .panel-content .contact-line a {
+   text-decoration-color: currentColor;
+}
+
+#contact > .panel-content .contact-line a:focus-visible {
+   outline: 2px solid currentColor;
+   outline-offset: 3px;
+}
+
 .contact-line {
    margin-top: 12px;
    font-size: 1.05rem;
 }
 
 .contact-line span {
-   display: inline-block;
-   min-width: 96px;
    font-size: 0.75rem;
    text-transform: uppercase;
    letter-spacing: 0.14em;
@@ -1549,7 +1584,7 @@ html[lang="fa"] .dlg-pdf a {
 
 /* Persian typography: Markazi Text is small by design, so headings are scaled up */
 html[lang="fa"] .hero h1 {
-   font-size: clamp(2.25rem, 1.75rem + 1.9vw, 3.5rem);
+   font-size: clamp(2.25rem, 1.6rem + 1.9vw, 3rem);
    font-weight: 500;
    line-height: 1.25;
 }
@@ -1820,6 +1855,9 @@ html[lang="fa"] .lang button {
 
    .hero h1 {
       font-size: clamp(3.5rem, 6vw, 4.5rem);
+   }
+   html[lang="fa"] .hero h1 {
+      font-size: clamp(2.8rem, 1.3rem + 1.5vw, 2.8rem);
    }
 
    .lede {
