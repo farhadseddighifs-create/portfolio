@@ -30,11 +30,186 @@
       rel="stylesheet" />
    <link rel="stylesheet" href="architect.css?v=20261222-centered-panels-2" />
    <link rel="stylesheet" href="architect3.css" />
+   <style>
+      /* Keep the controls and their layout together, independent of the CSS version. */
+      .lang-bar {
+         align-items: flex-start;
+      }
+
+      .lang-bar .lang {
+         margin-left: auto;
+      }
+
+      .portfolio-exit {
+         position: relative;
+         display: inline-flex;
+         align-items: center;
+         justify-content: center;
+         flex: none;
+         width: 44px;
+         height: 44px;
+         margin-top: -8px;
+         padding: 0;
+         border: 1px solid var(--exit-surface, var(--bronze));
+         border-radius: 5px;
+         background: var(--exit-surface, #f6f2f0);
+         color: var(--exit-icon, #463626);
+         opacity: 1;
+         pointer-events: auto;
+         transition: color .18s ease, background-color .18s ease, border-color .18s ease;
+      }
+
+      .portfolio-exit:not(:disabled):is(:hover, :focus-visible) {
+         --exit-surface: #684e35;
+         --exit-icon: #fff;
+         --exit-tip-opacity: 1;
+         --exit-tip-visibility: visible;
+      }
+
+      .portfolio-exit:not(:disabled), .portfolio-reopen {
+         cursor: pointer;
+      }
+
+      .portfolio-exit:focus-visible, .portfolio-reopen:focus-visible {
+         outline: 2px solid var(--bronze);
+         outline-offset: 4px;
+      }
+
+      .portfolio-exit svg {
+         width: 19px;
+         height: 19px;
+         flex: none;
+         stroke: currentColor;
+      }
+
+      .portfolio-exit-tip {
+         position: absolute;
+         top: 50%;
+         left: 100%;
+         padding-left: 8px;
+         transform: translateY(-50%);
+         opacity: var(--exit-tip-opacity, 0);
+         visibility: var(--exit-tip-visibility, hidden);
+         transition: opacity .18s ease;
+      }
+
+      .portfolio-exit[data-tip-dismissed] .portfolio-exit-tip {
+         visibility: hidden;
+      }
+
+      /* Touch can keep :hover active even while the canvas is folded. */
+      #portfolioCanvas[inert] .portfolio-exit-tip {
+         display: none;
+      }
+
+      .portfolio-exit-tip > span {
+         display: block;
+         padding: 4px 9px;
+         border-radius: 4px;
+         background: #4e3a28;
+         color: #fff;
+         font: 500 .78rem/1.4 var(--sans);
+         white-space: nowrap;
+      }
+
+      html[lang="en"] :is(.portfolio-exit, .portfolio-reopen) [lang="fa"],
+      html[lang="fa"] :is(.portfolio-exit, .portfolio-reopen) [lang="en"] {
+         display: none;
+      }
+
+      html.portfolio-fold-lock {
+         overflow: hidden;
+      }
+
+      html.portfolio-fold-gutter {
+         scrollbar-gutter: stable;
+      }
+
+      #portfolioCanvas.is-folded {
+         visibility: hidden;
+      }
+
+      .portfolio-launcher:not([hidden]) {
+         position: fixed;
+         inset: 0;
+         z-index: 500;
+         display: grid;
+         place-items: center;
+      }
+
+      .portfolio-reopen {
+         position: relative;
+         display: grid;
+         place-items: center;
+         /* Match the intro logo width, but leave room for the signature on short screens. */
+         width: min(600px, 80vw, calc((100dvh - 136px) * 48 / 37));
+         padding: 0;
+         border: 0;
+         border-radius: 6px;
+         background: transparent;
+         color: var(--ink);
+      }
+
+      .portfolio-reopen svg {
+         display: block;
+         width: 100%;
+         height: auto;
+      }
+
+      .portfolio-reopen .mk-light {
+         fill: #525252;
+         filter: none;
+      }
+
+      .portfolio-signature {
+         position: absolute;
+         top: calc(100% + 8px);
+         left: 50%;
+         width: max-content;
+         max-width: calc(100vw - 32px);
+         text-align: center;
+         text-transform: uppercase;
+         pointer-events: none;
+         opacity: 0;
+         transform: translate(-50%, 8px);
+         transition: opacity .18s ease, transform .18s ease;
+      }
+
+      .portfolio-launcher.is-ready .portfolio-signature {
+         opacity: 1;
+         transform: translate(-50%, 0);
+         transition-duration: .4s;
+         transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+      }
+
+      .portfolio-signature-name {
+         display: block;
+         font: 800 clamp(.95rem, 2.5vmin, 1.25rem)/1.25 "Montserrat", system-ui, sans-serif;
+         letter-spacing: .12em;
+      }
+
+      .portfolio-signature-role {
+         display: block;
+         margin-top: 5px;
+         color: #765838;
+         font: 500 .7rem/1.4 "Inter", system-ui, sans-serif;
+         letter-spacing: .14em;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+         .portfolio-exit, .portfolio-exit-tip,
+         .portfolio-launcher.is-ready .portfolio-signature,
+         .portfolio-signature {
+            transition: none;
+         }
+      }
+   </style>
    <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("intro", "intro-pre");</script>
 </head>
 
 <body class="m-mat m-color">
 
+   <div id="portfolioCanvas">
    <header class="site-header">
       <div class="wrap bar">
          <a class="mark" href="#top">
@@ -101,6 +276,18 @@
 
    <main id="top">
       <div class="lang-bar wrap">
+         <button type="button" class="portfolio-exit" aria-controls="portfolioCanvas" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor"
+               stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+               <path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5M16 8l4 4-4 4m4-4H9" />
+            </svg>
+            <span class="sr-only" lang="en">Exit</span>
+            <span class="sr-only" lang="fa">خروج</span>
+            <span class="portfolio-exit-tip" aria-hidden="true">
+               <span lang="en">Exit</span>
+               <span lang="fa" dir="rtl">خروج</span>
+            </span>
+         </button>
          <div class="lang" role="group" aria-label="Language">
             <button type="button" data-lang="en" class="is-active">EN</button>
             <button type="button" data-lang="fa">فا</button>
@@ -240,6 +427,18 @@
          <p>&copy; 2026 <span data-i18n="ownerName">Hooman Seddighi</span>. <span data-i18n="footer">All rights reserved.</span></p>
       </div>
    </footer>
+   </div>
+
+   <div class="portfolio-launcher" hidden>
+      <button type="button" class="portfolio-reopen" aria-controls="portfolioCanvas">
+         <span class="sr-only" lang="en">Reopen portfolio</span>
+         <span class="sr-only" lang="fa">باز کردن پورتفولیو</span>
+         <span class="portfolio-signature" dir="ltr" aria-hidden="true">
+            <span class="portfolio-signature-name">Hooman Seddighi</span>
+            <span class="portfolio-signature-role">Architect · Interiors</span>
+         </span>
+      </button>
+   </div>
 
    <dialog id="projectDialog" aria-label="Project">
       <div class="dlg-scroll">
@@ -267,7 +466,7 @@
                </div>
                <button type="button" class="dlg-close" aria-label="Close project" title="Close project">
                   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                     <path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5M16 8l4 4-4 4m4-4H9" />
+                     <path d="M6 6l12 12M18 6 6 18" />
                   </svg>
                </button>
             </div>
@@ -279,6 +478,106 @@
    <script src="architect-projects.js"></script>
    <script src="architect.js"></script>
    <script src="architect-intro.js"></script>
+   <script>
+      (() => {
+         const root = document.documentElement;
+         const canvas = document.getElementById("portfolioCanvas");
+         const exit = canvas.querySelector(".portfolio-exit");
+         const launcher = document.querySelector(".portfolio-launcher");
+         const reopen = launcher.querySelector(".portfolio-reopen");
+         const dialog = document.getElementById("projectDialog");
+         const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+         const logo = canvas.querySelector(".site-header .mark-svg").cloneNode(true);
+         logo.removeAttribute("class");
+         logo.querySelector("defs")?.remove(); // The header keeps the original filter ID.
+         logo.setAttribute("viewBox", "-20 -20 960 740"); // Same padding as the intro logo.
+         logo.querySelectorAll(".mk-light").forEach((pane) => pane.style.removeProperty("fill"));
+         logo.setAttribute("focusable", "false");
+         reopen.prepend(logo);
+
+         let folded = false;
+         let busy = false;
+         let scroll = { left: 0, top: 0 };
+
+         async function setFolded(next) {
+            if (busy || folded === next || dialog.open) return;
+            busy = true;
+            reopen.inert = true;
+            if (next) {
+               scroll = { left: window.scrollX, top: window.scrollY };
+               root.classList.toggle("portfolio-fold-gutter", window.innerWidth > root.clientWidth);
+               root.classList.add("portfolio-fold-lock");
+               // Stop any in-progress smooth scrolling and preserve layout and panel state.
+               window.scrollTo({ ...scroll, behavior: "instant" });
+               canvas.inert = true;
+               launcher.hidden = false;
+            } else {
+               launcher.classList.remove("is-ready");
+               window.scrollTo({ ...scroll, behavior: "instant" });
+               canvas.classList.remove("is-folded");
+            }
+
+            const animations = [];
+            try {
+               if (!reduceMotion.matches && canvas.animate) {
+                  const frame = canvas.getBoundingClientRect();
+                  const view = launcher.getBoundingClientRect();
+                  const clip = [view.top - frame.top, frame.right - view.right,
+                     frame.bottom - view.bottom, view.left - frame.left]
+                     .map((edge) => `${Math.max(0, edge)}px`).join(" ");
+                  const origin = `${view.left + view.width / 2 - frame.left}px ${view.top + view.height / 2 - frame.top}px`;
+                  const scale = Math.min(.15, 58 / Math.max(view.width, view.height));
+                  const timing = {
+                     duration: 690, easing: "cubic-bezier(.52,.08,.30,1)",
+                     direction: next ? "normal" : "reverse", fill: "both"
+                  };
+                  // Shrink only the visible part of the page, around the center of the viewport.
+                  const frameStyle = { clipPath: `inset(${clip} round 3px)`, transformOrigin: origin };
+                  animations.push(canvas.animate([
+                     { ...frameStyle, transform: "scale(1)", opacity: 1 },
+                     { ...frameStyle, transform: "scale(.24)", opacity: .86, offset: .68 },
+                     { ...frameStyle, transform: `scale(${scale})`, opacity: 0 }
+                  ], timing));
+                  animations.push(reopen.animate([
+                     { transform: "scale(.42)", opacity: 0 },
+                     { transform: "scale(.42)", opacity: 0, offset: .59 },
+                     { transform: "scale(1)", opacity: 1 }
+                  ], timing));
+                  await Promise.all(animations.map((animation) => animation.finished.catch(() => {})));
+               }
+            } finally {
+               canvas.classList.toggle("is-folded", next);
+               launcher.hidden = !next;
+               animations.forEach((animation) => animation.cancel());
+               if (next) {
+                  launcher.classList.add("is-ready");
+                  reopen.inert = false;
+                  reopen.focus({ preventScroll: true });
+               } else {
+                  root.classList.remove("portfolio-fold-lock", "portfolio-fold-gutter");
+                  window.scrollTo({ ...scroll, behavior: "instant" });
+                  canvas.inert = false;
+                  exit.focus({ preventScroll: true });
+               }
+               folded = next;
+               busy = false;
+            }
+         }
+
+         document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && !folded && !busy && !dialog.open &&
+                exit.matches(":hover, :focus-visible")) {
+               exit.setAttribute("data-tip-dismissed", "");
+            }
+         });
+         const resetTip = () => exit.removeAttribute("data-tip-dismissed");
+         exit.addEventListener("pointerleave", resetTip);
+         exit.addEventListener("blur", resetTip);
+         exit.addEventListener("click", () => setFolded(true));
+         reopen.addEventListener("click", () => setFolded(false));
+         exit.disabled = false;
+      })();
+   </script>
 </body>
 
 </html>
