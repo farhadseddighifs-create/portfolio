@@ -301,6 +301,7 @@ html[lang="fa"] .lang::before {
 
 /* Hero */
 .hero {
+   --hero-copy-width: 580px;
    padding: 96px 0 64px;
    border-bottom: 1px solid var(--line);
    position: relative;
@@ -331,6 +332,11 @@ html[lang="fa"] .lang::before {
    font-weight: 400;
 }
 
+.hero :is(h1, .lede) {
+   max-inline-size: var(--hero-copy-width);
+   overflow-wrap: anywhere;
+}
+
 .hero h1 {
    font-family: var(--serif);
    font-weight: 400;
@@ -351,7 +357,6 @@ html[lang="fa"] .lang::before {
 .lede {
    font-size: 1.1rem;
    color: var(--muted);
-   max-width: 580px;
    text-align: justify;
 }
 
@@ -1853,6 +1858,10 @@ html[lang="fa"] .lang button {
       font-size: 1.3rem;
    }
 
+   .hero {
+      --hero-copy-width: 680px;
+   }
+
    .hero h1 {
       font-size: clamp(3.5rem, 6vw, 4.5rem);
    }
@@ -1862,7 +1871,6 @@ html[lang="fa"] .lang button {
 
    .lede {
       font-size: 1.4rem;
-      max-width: 680px;
    }
 
    h2 {

@@ -28,7 +28,7 @@
    <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&family=Vazirmatn:wght@400;500;700&family=Markazi+Text:wght@400;500;600&family=Montserrat:wght@800&display=swap"
       rel="stylesheet" />
-   <link rel="stylesheet" href="architect.css?v=20261222-centered-panels-2" />
+   <link rel="stylesheet" href="architect.css?v=20261228-hero-width" />
    <link rel="stylesheet" href="architect3.css" />
    <style>
       /* Keep the controls and their layout together, independent of the CSS version. */
@@ -50,18 +50,16 @@
          height: 44px;
          margin-top: -8px;
          padding: 0;
-         border: 1px solid var(--exit-surface, var(--bronze));
-         border-radius: 5px;
-         background: var(--exit-surface, #f6f2f0);
+         border: none;
+         background: transparent;
          color: var(--exit-icon, #463626);
          opacity: 1;
          pointer-events: auto;
-         transition: color .18s ease, background-color .18s ease, border-color .18s ease;
+         transition: color .18s ease;
       }
 
       .portfolio-exit:not(:disabled):is(:hover, :focus-visible) {
-         --exit-surface: #684e35;
-         --exit-icon: #fff;
+         --exit-icon: #684e35;
          --exit-tip-opacity: 1;
          --exit-tip-visibility: visible;
       }
@@ -70,16 +68,24 @@
          cursor: pointer;
       }
 
-      .portfolio-exit:focus-visible, .portfolio-reopen:focus-visible {
+      .portfolio-exit:focus-visible {
+         outline: none;
+      }
+
+      .portfolio-reopen:focus-visible {
          outline: 2px solid var(--bronze);
          outline-offset: 4px;
       }
 
       .portfolio-exit svg {
-         width: 19px;
-         height: 19px;
+         width: 36px;
+         height: 30px;
          flex: none;
-         stroke: currentColor;
+         transition: filter .18s ease;
+      }
+
+      .portfolio-exit:not(:disabled):is(:hover, :focus-visible) svg {
+         filter: drop-shadow(0 3px 2px rgb(70 54 38 / .45));
       }
 
       .portfolio-exit-tip {
@@ -129,6 +135,16 @@
          visibility: hidden;
       }
 
+      .portfolio-launcher {
+         --light-hold: .5s;
+         --reveal-gap: .07s;
+         --title-duration: .48s;
+         --link-duration: .34s;
+         --title-start: calc(var(--light-hold) + var(--reveal-gap));
+         --email-start: calc(var(--title-start) + var(--title-duration) + var(--reveal-gap));
+         --phone-start: calc(var(--email-start) + var(--link-duration) + var(--reveal-gap));
+      }
+
       .portfolio-launcher:not([hidden]) {
          position: fixed;
          inset: 0;
@@ -137,12 +153,19 @@
          place-items: center;
       }
 
+      .portfolio-lockup {
+         position: relative;
+         /* Match the intro size where there is room for the stacked contact details. */
+         --logo-width: min(600px, 80vw, max(64px, calc((100dvh - 230px) * 48 / 37)));
+         --signature-gap: 8px;
+      }
+
       .portfolio-reopen {
          position: relative;
+         z-index: 1;
          display: grid;
          place-items: center;
-         /* Match the intro logo width, but leave room for the signature on short screens. */
-         width: min(600px, 80vw, calc((100dvh - 136px) * 48 / 37));
+         width: var(--logo-width);
          padding: 0;
          border: 0;
          border-radius: 6px;
@@ -161,25 +184,70 @@
          filter: none;
       }
 
+      @media (prefers-reduced-motion: no-preference) {
+         .portfolio-reopen .mk-light {
+            fill: #FFEC3D;
+            filter: url(#portfolioWindowGlow);
+         }
+
+         .portfolio-launcher.is-lights-out .mk-light {
+            animation: portfolio-lights-out var(--light-hold) step-end forwards;
+         }
+
+         .portfolio-launcher.is-lights-out :is(.portfolio-signature-title, .portfolio-signature-contact a) {
+            animation: portfolio-reveal-down var(--reveal-duration) cubic-bezier(.42, 0, .24, 1)
+               var(--reveal-start) both;
+         }
+
+         /* Don't advance the closing sequence if the logo is clicked early. */
+         .portfolio-launcher:not(.is-ready) :is(.mk-light, .portfolio-signature-title, .portfolio-signature-contact a) {
+            animation-play-state: paused;
+         }
+      }
+
+      @keyframes portfolio-lights-out {
+         to {
+            fill: #525252;
+            filter: none;
+         }
+      }
+
+      @keyframes portfolio-reveal-down {
+         from {
+            visibility: hidden;
+            opacity: 0;
+            transform: translateY(var(--reveal-from));
+         }
+         to {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0);
+         }
+      }
+
       .portfolio-signature {
          position: absolute;
-         top: calc(100% + 8px);
+         top: calc(100% + var(--signature-gap));
          left: 50%;
          width: max-content;
          max-width: calc(100vw - 32px);
          text-align: center;
          text-transform: uppercase;
-         pointer-events: none;
          opacity: 0;
-         transform: translate(-50%, 8px);
-         transition: opacity .18s ease, transform .18s ease;
+         transform: translateX(-50%);
+         transition: opacity .18s ease;
       }
 
       .portfolio-launcher.is-ready .portfolio-signature {
          opacity: 1;
-         transform: translate(-50%, 0);
-         transition-duration: .4s;
-         transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+         transition: none;
+      }
+
+      .portfolio-signature-title {
+         --reveal-start: var(--title-start);
+         --reveal-duration: var(--title-duration);
+         /* 37/96 is half the logo's 740:960 height-to-width ratio. */
+         --reveal-from: calc(-50% - var(--signature-gap) - var(--logo-width) * 37 / 96);
       }
 
       .portfolio-signature-name {
@@ -196,10 +264,41 @@
          letter-spacing: .14em;
       }
 
+      .portfolio-signature-contact {
+         --contact-gap: 7px;
+         display: grid;
+         justify-items: center;
+         margin-top: var(--contact-gap);
+         font: 500 .8rem/1.4 "Inter", system-ui, sans-serif;
+         text-transform: none;
+      }
+
+      .portfolio-signature-contact a {
+         --reveal-start: var(--email-start);
+         --reveal-duration: var(--link-duration);
+         --reveal-from: calc(-100% - var(--contact-gap));
+         display: grid;
+         place-items: center;
+         min-height: 24px;
+         max-width: 100%;
+         color: var(--ink);
+         overflow-wrap: anywhere;
+         text-decoration: underline;
+         text-underline-offset: .2em;
+      }
+
+      .portfolio-signature-contact a + a {
+         --reveal-start: var(--phone-start);
+         --reveal-from: -100%;
+      }
+
+      .portfolio-signature-contact a:focus-visible {
+         outline: 2px solid var(--bronze);
+         outline-offset: 3px;
+      }
+
       @media (prefers-reduced-motion: reduce) {
-         .portfolio-exit, .portfolio-exit-tip,
-         .portfolio-launcher.is-ready .portfolio-signature,
-         .portfolio-signature {
+         .portfolio-exit, .portfolio-exit svg, .portfolio-exit-tip, .portfolio-signature {
             transition: none;
          }
       }
@@ -277,9 +376,17 @@
    <main id="top">
       <div class="lang-bar wrap">
          <button type="button" class="portfolio-exit" aria-controls="portfolioCanvas" disabled>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor"
-               stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-               <path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5M16 8l4 4-4 4m4-4H9" />
+            <svg viewBox="0 0 56 46" aria-hidden="true" focusable="false">
+               <path d="M29 5.5H4.3V40.8H29M29 8.1H7V37.7H29" fill="none" stroke="currentColor"
+                  stroke-width=".88" stroke-linejoin="round" />
+               <path d="M1.3 6.8H29M1.3 38.9H29M5.6 2.4V43.8M4.5 40H29" fill="none"
+                  stroke="currentColor" stroke-width=".7" opacity=".55" />
+               <path d="M30 5.8 42 1.8v42.4L30 40Z M32.4 7.7 39.8 5v36l-7.4-2.9Z"
+                  fill="currentColor" fill-rule="evenodd" opacity=".25" />
+               <path d="M30 5.8 42 1.8v42.4L30 40Z" fill="none" stroke="currentColor"
+                  stroke-width="1.35" stroke-linejoin="round" />
+               <ellipse cx="37" cy="22" rx=".85" ry="1.38" fill="currentColor" />
+               <path d="M42 28.1h6.7v-2.8l6.3 4.6-6.3 4.6v-2.8H42Z" fill="currentColor" />
             </svg>
             <span class="sr-only" lang="en">Exit</span>
             <span class="sr-only" lang="fa">خروج</span>
@@ -296,9 +403,8 @@
       <section class="hero">
          <div class="wrap">
             <p class="eyebrow" data-i18n="heroEyebrow">Architecture &amp; Interior Design</p>
-            <h1 data-i18n="heroTitle">Design starts with everyday life.</h1>
-            <p class="lede" data-i18n="heroLede">How does daylight move through a space? Where do people pass through,
-               pause, or spend time together? These are the questions that shape a design from the start.</p>
+            <h1 data-i18n="heroTitle">Design grounded in the study of people and their environment</h1>
+            <p class="lede" data-i18n="heroLede">Our design process begins with a close look at everyday life. How does light shift through a space? How do residents move through it, and where do they come together or find a quiet moment? These questions are at the heart of every project and help us create spaces that work well and respond to people’s needs.</p>
          </div>
       </section>
 
@@ -413,6 +519,8 @@
                         you have in mind is a good place to start.</p>
                      <p class="contact-line"><span data-i18n="contactEmailLabel">Email</span> <a dir="ltr"
                            href="mailto:hoomanseddighi721@gmail.com">hoomanseddighi721@gmail.com</a></p>
+                     <p class="contact-line"><span data-i18n="contactPhoneLabel">Phone</span> <a dir="ltr"
+                           href="tel:+989011362663">+989011362663</a></p>
                      <p class="contact-line"><span data-i18n="contactCityLabel">Based in</span> <span
                            data-i18n="contactCity">Mashhad</span></p>
                   </div>
@@ -430,14 +538,22 @@
    </div>
 
    <div class="portfolio-launcher" hidden>
-      <button type="button" class="portfolio-reopen" aria-controls="portfolioCanvas">
-         <span class="sr-only" lang="en">Reopen portfolio</span>
-         <span class="sr-only" lang="fa">باز کردن پورتفولیو</span>
-         <span class="portfolio-signature" dir="ltr" aria-hidden="true">
-            <span class="portfolio-signature-name">Hooman Seddighi</span>
-            <span class="portfolio-signature-role">Architect · Interiors</span>
-         </span>
-      </button>
+      <div class="portfolio-lockup">
+         <button type="button" class="portfolio-reopen" aria-controls="portfolioCanvas">
+            <span class="sr-only" lang="en">Reopen portfolio</span>
+            <span class="sr-only" lang="fa">باز کردن پورتفولیو</span>
+         </button>
+         <div class="portfolio-signature" dir="ltr" inert>
+            <div class="portfolio-signature-title">
+               <span class="portfolio-signature-name">Hooman Seddighi</span>
+               <span class="portfolio-signature-role">Architect · Interiors</span>
+            </div>
+            <div class="portfolio-signature-contact">
+               <a href="mailto:hoomanseddighi721@gmail.com">hoomanseddighi721@gmail.com</a>
+               <a href="tel:+989011362663">+989011362663</a>
+            </div>
+         </div>
+      </div>
    </div>
 
    <dialog id="projectDialog" aria-label="Project">
@@ -476,7 +592,7 @@
    </dialog>
 
    <script src="architect-projects.js"></script>
-   <script src="architect.js"></script>
+   <script src="architect.js?v=20261228-hero-en"></script>
    <script src="architect-intro.js"></script>
    <script>
       (() => {
@@ -485,11 +601,12 @@
          const exit = canvas.querySelector(".portfolio-exit");
          const launcher = document.querySelector(".portfolio-launcher");
          const reopen = launcher.querySelector(".portfolio-reopen");
+         const signature = launcher.querySelector(".portfolio-signature");
          const dialog = document.getElementById("projectDialog");
          const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
          const logo = canvas.querySelector(".site-header .mark-svg").cloneNode(true);
          logo.removeAttribute("class");
-         logo.querySelector("defs")?.remove(); // The header keeps the original filter ID.
+         logo.querySelector("#windowGlow").id = "portfolioWindowGlow";
          logo.setAttribute("viewBox", "-20 -20 960 740"); // Same padding as the intro logo.
          logo.querySelectorAll(".mk-light").forEach((pane) => pane.style.removeProperty("fill"));
          logo.setAttribute("focusable", "false");
@@ -503,6 +620,7 @@
             if (busy || folded === next || dialog.open) return;
             busy = true;
             reopen.inert = true;
+            signature.inert = true;
             if (next) {
                scroll = { left: window.scrollX, top: window.scrollY };
                root.classList.toggle("portfolio-fold-gutter", window.innerWidth > root.clientWidth);
@@ -550,10 +668,13 @@
                launcher.hidden = !next;
                animations.forEach((animation) => animation.cancel());
                if (next) {
-                  launcher.classList.add("is-ready");
+                  launcher.classList.add("is-ready", "is-lights-out");
                   reopen.inert = false;
+                  signature.inert = false;
                   reopen.focus({ preventScroll: true });
                } else {
+                  // Reset the closing sequence only once the logo is hidden.
+                  launcher.classList.remove("is-lights-out");
                   root.classList.remove("portfolio-fold-lock", "portfolio-fold-gutter");
                   window.scrollTo({ ...scroll, behavior: "instant" });
                   canvas.inert = false;
