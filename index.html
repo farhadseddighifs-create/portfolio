@@ -28,7 +28,7 @@
    <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&family=Vazirmatn:wght@400;500;700&family=Markazi+Text:wght@400;500;600&family=Montserrat:wght@800&display=swap"
       rel="stylesheet" />
-   <link rel="stylesheet" href="architect.css?v=20261228-hero-type" />
+   <link rel="stylesheet" href="architect.css?v=20261229-hero-fa" />
    <link rel="stylesheet" href="architect3.css" />
    <style>
       /* Keep the controls and their layout together, independent of the CSS version. */
@@ -131,6 +131,11 @@
          scrollbar-gutter: stable;
       }
 
+      /* Use the intro reveal without making body the sticky header's scroll container. */
+      html.portfolio-fold-lock.intro:not(.intro-landed) body {
+         overflow: visible;
+      }
+
       #portfolioCanvas.is-folded {
          visibility: hidden;
       }
@@ -151,6 +156,19 @@
          z-index: 500;
          display: grid;
          place-items: center;
+      }
+
+      .portfolio-launcher.is-reopening {
+         background: inherit;
+      }
+
+      html.intro-landed .portfolio-launcher.is-reopening {
+         opacity: 0;
+         transition: opacity .5s ease;
+      }
+
+      html.intro-landed .portfolio-launcher.is-reopening .portfolio-reopen {
+         visibility: hidden;
       }
 
       .portfolio-lockup {
@@ -190,7 +208,7 @@
             filter: url(#portfolioWindowGlow);
          }
 
-         .portfolio-launcher.is-lights-out .mk-light {
+         .portfolio-launcher.is-lights-out:not(.is-reopening) .mk-light {
             animation: portfolio-lights-out var(--light-hold) step-end forwards;
          }
 
@@ -199,8 +217,8 @@
                var(--reveal-start) both;
          }
 
-         /* Don't advance the closing sequence if the logo is clicked early. */
-         .portfolio-launcher:not(.is-ready) :is(.mk-light, .portfolio-signature-title, .portfolio-signature-contact a) {
+         /* Keep the signature still while it fades out on reopen. */
+         .portfolio-launcher:not(.is-ready) :is(.portfolio-signature-title, .portfolio-signature-contact a) {
             animation-play-state: paused;
          }
       }
@@ -424,11 +442,10 @@
                </summary>
                <div class="panel-content">
                   <div class="prose">
-                     <p data-i18n="profileP1">I work across architecture and interiors, from early concepts through design
-                        development and construction drawings. I’m especially interested in the point where an idea becomes a
-                        set of practical decisions: how spaces connect, which materials to use, and how elements fit together.</p>
-                     <p data-i18n="profileP2">Drawings and digital models help clients and project teams compare options and
-                        make informed decisions before construction begins.</p>
+                     <p data-i18n="profileP1">Architect and interior designer with a Master’s degree in Interior Design. My work sits in the space between idea and execution: from the first reading of a site, through the development of the design, the preparation of construction drawings, and time spent on site.</p>
+                     <p data-i18n="profileP2">To me, architecture is a profession in which imagination must be translated into precise, buildable decisions: how spaces connect to one another, which materials are chosen, and how components meet and sit together. It is this attention to detail that produces spaces which feel calm, coherent and enduring to the people who live in them.</p>
+                     <p data-i18n="profileP3">On the technical side, I work with a full set of design and modelling software—Revit, 3ds Max, Rhino, AutoCAD and SketchUp, alongside rendering tools—and I treat drawings and digital models not simply as drafting tools but as a shared language for conversation with clients and project teams: a language that makes the differences between options clear before construction begins, and makes decisions dependable.</p>
+                     <p data-i18n="profileP4">Supervising projects has taught me that a design is only acceptable if it also works properly in reality: buildable, maintainable, and faithful to the original idea. That outlook, together with my interest in working alongside teams and clients who care deeply about the quality of space, is what drives my professional path.</p>
                   </div>
                </div>
             </details>
@@ -592,7 +609,7 @@
    </dialog>
 
    <script src="architect-projects.js"></script>
-   <script src="architect.js?v=20261228-hero-en"></script>
+   <script src="architect.js?v=20261229-profile"></script>
    <script src="architect-intro.js"></script>
    <script>
       (() => {
@@ -604,7 +621,8 @@
          const signature = launcher.querySelector(".portfolio-signature");
          const dialog = document.getElementById("projectDialog");
          const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-         const logo = canvas.querySelector(".site-header .mark-svg").cloneNode(true);
+         const mark = canvas.querySelector(".site-header .mark-svg");
+         const logo = mark.cloneNode(true);
          logo.removeAttribute("class");
          logo.querySelector("#windowGlow").id = "portfolioWindowGlow";
          logo.setAttribute("viewBox", "-20 -20 960 740"); // Same padding as the intro logo.
@@ -616,8 +634,39 @@
          let busy = false;
          let scroll = { left: 0, top: 0 };
 
+         const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+         async function playReopening(animations) {
+            launcher.classList.add("is-reopening");
+            await wait(500); // Let the relit windows stay visible before the flight.
+            if (reduceMotion.matches) return;
+
+            root.classList.add("intro");
+            canvas.classList.remove("is-folded");
+            window.scrollTo({ ...scroll, behavior: "instant" });
+
+            // Align the actual artwork, not the differently padded SVG boxes.
+            const from = logo.getScreenCTM();
+            const to = mark.getScreenCTM();
+            const box = reopen.getBoundingClientRect();
+            const scale = to.a / from.a;
+            const x = to.e - box.left - (from.e - box.left) * scale;
+            const y = to.f - box.top - (from.f - box.top) * scale;
+            const flight = reopen.animate([
+               { transform: "none", transformOrigin: "top left" },
+               { transform: `translate(${x}px, ${y}px) scale(${scale})`, transformOrigin: "top left" }
+            ], { duration: 850, easing: "cubic-bezier(.6,0,.3,1)", fill: "both" });
+            animations.push(flight);
+            await flight.finished.catch(() => {});
+
+            root.classList.add("intro-landed", "intro-hdone", "intro-nav");
+            await wait(150);
+            root.classList.add("intro-content");
+            await wait(900);
+         }
+
          async function setFolded(next) {
-            if (busy || folded === next || dialog.open) return;
+            if (busy || folded === next || dialog.open || root.classList.contains("intro")) return;
             busy = true;
             reopen.inert = true;
             signature.inert = true;
@@ -631,13 +680,14 @@
                launcher.hidden = false;
             } else {
                launcher.classList.remove("is-ready");
-               window.scrollTo({ ...scroll, behavior: "instant" });
-               canvas.classList.remove("is-folded");
             }
 
             const animations = [];
             try {
-               if (!reduceMotion.matches && canvas.animate) {
+               if (reduceMotion.matches || !canvas.animate) return;
+               if (!next) {
+                  await playReopening(animations);
+               } else {
                   const frame = canvas.getBoundingClientRect();
                   const view = launcher.getBoundingClientRect();
                   const clip = [view.top - frame.top, frame.right - view.right,
@@ -646,8 +696,7 @@
                   const origin = `${view.left + view.width / 2 - frame.left}px ${view.top + view.height / 2 - frame.top}px`;
                   const scale = Math.min(.15, 58 / Math.max(view.width, view.height));
                   const timing = {
-                     duration: 690, easing: "cubic-bezier(.52,.08,.30,1)",
-                     direction: next ? "normal" : "reverse", fill: "both"
+                     duration: 690, easing: "cubic-bezier(.52,.08,.30,1)", fill: "both"
                   };
                   // Shrink only the visible part of the page, around the center of the viewport.
                   const frameStyle = { clipPath: `inset(${clip} round 3px)`, transformOrigin: origin };
@@ -674,8 +723,9 @@
                   reopen.focus({ preventScroll: true });
                } else {
                   // Reset the closing sequence only once the logo is hidden.
-                  launcher.classList.remove("is-lights-out");
-                  root.classList.remove("portfolio-fold-lock", "portfolio-fold-gutter");
+                  launcher.classList.remove("is-lights-out", "is-reopening");
+                  root.classList.remove("portfolio-fold-lock", "portfolio-fold-gutter",
+                     "intro", "intro-landed", "intro-hdone", "intro-nav", "intro-content");
                   window.scrollTo({ ...scroll, behavior: "instant" });
                   canvas.inert = false;
                   exit.focus({ preventScroll: true });

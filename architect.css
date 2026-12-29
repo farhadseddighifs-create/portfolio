@@ -46,9 +46,10 @@ a {
 }
 
 .wrap {
+   --wrap-gutter: 40px;
    max-width: 1120px;
    margin: 0 auto;
-   padding: 0 40px;
+   padding: 0 var(--wrap-gutter);
 }
 
 /* Header */
@@ -320,7 +321,8 @@ html[lang="fa"] .lang::before {
 
 .hero .wrap {
    position: relative;
-   max-width: 760px;
+   /* Center the copy column without changing its width or text alignment. */
+   max-width: calc(var(--hero-copy-width) + 2 * var(--wrap-gutter));
 }
 
 .eyebrow {
@@ -340,7 +342,7 @@ html[lang="fa"] .lang::before {
 .hero h1 {
    font-family: var(--serif);
    font-weight: 400;
-   font-size: clamp(2.7rem, 5vw, 4.75rem);
+   font-size: calc(clamp(2.85rem, 5.7vw, 4.75rem) * var(--hero-heading-scale, 1));
    line-height: 1.05;
    letter-spacing: -0.01em;
    margin-bottom: 32px;
@@ -350,7 +352,7 @@ html[lang="fa"] .lang::before {
    html[lang="en"] .hero h1 {
       /* Keep the title within the existing hero column, even before the webfont loads. */
       font-family: "Cormorant Garamond", "Times New Roman", "Liberation Serif", serif;
-      font-size: clamp(2.85rem, 5.7vw, 3.1rem);
+      font-size: calc(clamp(2.85rem, 5.7vw, 3.1rem) * var(--hero-heading-scale, 1));
    }
 }
 
@@ -1439,9 +1441,8 @@ html[lang="fa"] .dlg-pdf a {
 
 /* Narrow screens */
 @media (max-width: 860px) {
-   /* Keep the dialog's vertical padding independent of the page gutters. */
    .wrap {
-      padding-inline: 24px;
+      --wrap-gutter: 24px;
    }
 
    /* Header and navigation */
@@ -1511,6 +1512,7 @@ html[lang="fa"] .dlg-pdf a {
 
    /* Intro and section layouts */
    .hero {
+      --hero-heading-scale: .95;
       padding: 68px 0 44px;
    }
 
@@ -1589,7 +1591,8 @@ html[lang="fa"] .dlg-pdf a {
 
 /* Persian typography: Markazi Text is small by design, so headings are scaled up */
 html[lang="fa"] .hero h1 {
-   font-size: clamp(2.125rem, 1.5rem + 1.8vw, 2.85rem);
+   --fa-hero-heading-size: calc(clamp(2.125rem, 1.5rem + 1.8vw, 2.85rem) * var(--hero-heading-scale, 1));
+   font-size: calc(var(--fa-hero-heading-size) * 1.08);
    font-weight: 500;
    line-height: 1.25;
 }
@@ -1803,17 +1806,14 @@ html[lang="fa"] .lang button {
    line-height: 1;
 }
 
+/* Tablet: slightly smaller Hero heading, keeping the copy column unchanged. */
 @media (860px <= width < 1024px) {
    html[lang="en"] .hero h1 {
-      font-size: 2.95rem;
+      font-size: clamp(2.7rem, 5.415vw, 2.95rem);
    }
 
    html[lang="fa"] .hero h1 {
-      font-size: 2.4rem;
-   }
-
-   .hero .lede {
-      font-size: 1.02rem;
+      --fa-hero-heading-size: clamp(2.02rem, 1.425rem + 1.71vw, 2.71rem);
    }
 }
 
@@ -1880,7 +1880,7 @@ html[lang="fa"] .lang button {
       font-size: clamp(3.3rem, 5.7vw, 4.3rem);
    }
    html[lang="fa"] .hero h1 {
-      font-size: 2.65rem;
+      --fa-hero-heading-size: 2.65rem;
    }
 
    .hero .lede {
