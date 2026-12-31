@@ -445,7 +445,8 @@ html[lang="fa"] .lang::before {
 }
 
 .portfolio-panel[open] > .panel-summary > .panel-heading,
-.panel-growth > .panel-heading {
+.panel-growth > .panel-heading,
+.approach-aperture.panel-heading {
    --drawing-ink: #dfebdf;
    --drawing-dot: #687f73;
    background: linear-gradient(#2e453c, #3c564a);
@@ -603,6 +604,12 @@ html[lang="fa"] .portfolio-panel {
    background: #EEF2EC;
 }
 
+/* Profile's content echoes the green of its open heading. */
+#profile > .panel-content,
+#profile > .panel-growth {
+   background: #DBE5DC;
+}
+
 .panel-content {
    padding: clamp(1.35rem, 3.8vw, 3rem) clamp(1rem, 4vw, 3.5rem);
 }
@@ -613,6 +620,131 @@ html[lang="fa"] .portfolio-panel {
 
 :is(#profile, #contact) > .panel-content > .prose {
    margin-inline: auto;
+}
+
+#profile > .panel-content > .profile-supplement {
+   max-inline-size: 45rem;
+   margin-inline: auto;
+}
+
+.profile-supplement {
+   --profile-rule: #a9bbad;
+   --profile-muted: #46574c;
+   margin-block-start: clamp(1.6rem, 4vw, 3rem);
+   padding-block-start: clamp(1rem, 2.5vw, 1.6rem);
+   border-block-start: 1px solid var(--profile-rule);
+   overflow-wrap: break-word;
+}
+
+.profile-supplement-head,
+.profile-history-head,
+.profile-cv,
+.profile-cv-links {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: baseline;
+   gap: .4rem .85rem;
+}
+
+.profile-supplement-head {
+   margin-block-end: .8rem;
+}
+
+.profile-supplement h3,
+.profile-supplement h4,
+.profile-supplement p {
+   margin: 0;
+}
+
+.profile-supplement h3 {
+   font-family: var(--serif);
+   font-size: 1.45rem;
+   font-weight: 500;
+   line-height: 1.25;
+}
+
+.profile-supplement-head p {
+   color: var(--profile-muted);
+   font-size: .8rem;
+}
+
+.profile-grid {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+   gap: .65rem;
+}
+
+.profile-card {
+   min-inline-size: 0;
+   padding: clamp(.75rem, 2vw, 1rem);
+   border: 1px solid var(--profile-rule);
+   font-size: .9rem;
+}
+
+.profile-card h4 {
+   margin-block-end: .45rem;
+}
+
+.profile-card p {
+   color: var(--profile-muted);
+}
+
+.profile-experience {
+   grid-column: 1 / -1;
+   background: #f2f5ef80;
+}
+
+.profile-history {
+   list-style: none;
+   margin: 0;
+   padding: 0;
+}
+
+.profile-history li + li {
+   border-block-start: 1px solid var(--profile-rule);
+   margin-block-start: .6rem;
+   padding-block-start: .6rem;
+}
+
+.profile-history-head {
+   justify-content: space-between;
+}
+
+.profile-history-head bdi {
+   color: #674d35;
+   font-size: .8rem;
+}
+
+.profile-education p + p {
+   margin-block-start: .4rem;
+}
+
+.profile-education strong {
+   display: block;
+   color: var(--ink);
+}
+
+.profile-cv {
+   justify-content: space-between;
+   margin-block-start: .9rem;
+   padding-block-start: .75rem;
+   border-block-start: 1px solid var(--profile-rule);
+}
+
+.profile-cv-links a {
+   display: inline-flex;
+   align-items: center;
+   gap: .35rem;
+   min-block-size: 44px;
+   padding: .35rem .65rem;
+   border: 1px solid #829b87;
+   font-size: .85rem;
+   text-decoration: none;
+}
+
+.profile-cv-links a:hover,
+.profile-cv-links a:focus-visible {
+   background: #f2f5ef;
 }
 
 .panel-content .prose p:last-child,
@@ -659,6 +791,30 @@ html[lang="fa"] .portfolio-panel {
    top: 0;
    margin: 0;
 }
+
+/* Approach uses the copied face as a dock, not an expanding paper layer. */
+.approach-aperture {
+   position: absolute;
+   z-index: 1;
+   pointer-events: none;
+}
+
+#approach.is-expanding > .panel-content {
+   isolation: isolate;
+}
+
+#approach.is-expanding .steps,
+#approach.is-expanding .steps > li {
+   background: inherit;
+}
+
+#approach.is-expanding .steps > li {
+   position: relative;
+   z-index: 1;
+}
+
+#approach.is-expanding .steps > li:nth-child(2) { z-index: 2; }
+#approach.is-expanding .steps > li:first-child { z-index: 3; }
 
 @media (prefers-reduced-motion: no-preference) {
    .panel-heading {

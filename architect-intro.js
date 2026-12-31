@@ -1,142 +1,154 @@
-/* Header intro animation - draws logo parts then flies to header */
+/* Opening intro: the three strokes of H become the header mark. */
 (function () {
    const root = document.documentElement;
-   const later = (fn, ms) => setTimeout(fn, ms);
+   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-   function finish(veil) {
-      root.classList.remove("intro", "intro-pre", "intro-landed", "intro-hdone", "intro-nav", "intro-content");
-      if (veil) veil.remove();
+   function progress(time, start, end) {
+      const t = Math.max(0, Math.min(1, (time - start) / (end - start)));
+      return t * t * (3 - 2 * t);
    }
 
-   function run() {
+   function coords(polygon) {
+      return Array.from(polygon.points, ({ x, y }) => [x, y]).flat();
+   }
+
+   function setPoints(polygon, from, to, t) {
+      polygon.setAttribute("points", from.map((n, i) => n + (to[i] - n) * t).join(" "));
+   }
+
+   async function animateFor(duration, draw) {
+      const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+      const start = await nextFrame();
+      let time = 0;
+      while (time < duration) {
+         time = Math.min((await nextFrame()) - start, duration);
+         draw(time);
+      }
+   }
+
+   async function run() {
       if (!root.classList.contains("intro")) return;
-      const mark = document.querySelector(".site-header .mark-svg");
-      if (!mark) return finish();
+      let veil;
+      try {
+         const mark = document.querySelector(".site-header .mark-svg");
+         if (!mark || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+         const svg = mark.cloneNode(true);
+         svg.classList.remove("mark-svg");
+         const glow = svg.querySelector("#windowGlow");
+         if (glow) glow.id = "introWindowGlow";
 
-      // Clone the logo SVG
-      const svg = mark.cloneNode(true);
-      svg.classList.remove("mark-svg");
-      svg.style.display = "block";
+         const { x, y, width, height } = svg.viewBox.baseVal;
+         const w = width + 40, h = height + 40;
+         svg.setAttribute("viewBox", `${x - 20} ${y - 20} ${w} ${h}`);
 
-      // Find all drawable parts (polygons, circles, rects)
-      const parts = [...svg.querySelectorAll("polygon, circle, rect, ellipse, path")].filter(
-         (el) => !el.closest("defs")
-      );
-      if (!parts.length) return finish();
+         const arrow = svg.querySelector(".mk-animeh");
+         const panels = [...svg.querySelectorAll(".mk-main")];
+         const lines = [...svg.querySelectorAll(".mk-door:not(.mk-animeh)")];
+         const windows = [...svg.querySelectorAll(".mk-light")];
+         if (!arrow || arrow.points.length !== 9) return;
 
-      // Calculate bounding box from viewBox
-      const vb = svg.getAttribute("viewBox").split(/\s+/).map(Number);
-      const [x1, y1, bw, bh] = vb;
-      
-      // Adjust viewBox to include padding
-      svg.setAttribute("viewBox", `${x1 - 20} ${y1 - 20} ${bw + 40} ${bh + 40}`);
+         veil = document.createElement("div");
+         veil.className = "intro-veil";
+         veil.setAttribute("aria-hidden", "true");
+         const holder = document.createElement("div");
+         holder.className = "intro-logo";
+         holder.style.width = `min(600px, 80vw, ${80 * w / h}dvh)`;
+         holder.style.height = "auto";
+         holder.style.aspectRatio = `${w} / ${h}`;
+         holder.append(svg);
+         veil.append(holder);
 
-      // Create intro container
-      const veil = document.createElement("div");
-      veil.className = "intro-veil";
-      const holder = document.createElement("div");
-      holder.className = "intro-logo";
-      holder.appendChild(svg);
-      veil.appendChild(holder);
-      document.body.appendChild(veil);
-
-      // Size the holder to maintain aspect ratio (800x800 is square, so width = height)
-      holder.style.width = Math.min(600, window.innerWidth * 0.8) + "px";
-      holder.style.height = holder.style.width; // square aspect ratio
-
-      // Prepare parts for animation
-      parts.forEach((el) => {
-         el.style.transformBox = "fill-box";
-         
-         // برخاستن از زمین برای بدنه اصلی
-         if (el.classList.contains("mk-animeh")) {
-            el.style.transformOrigin = "bottom center";  // محور پایین
-            el.style.opacity = "0";
-            el.style.transform = "translateY(100px) scaleY(0.3)";
-         } else {
-            // انیمیشن عادی برای بقیه
-            el.style.transformOrigin = "center";
-            el.style.opacity = "0";
-            el.style.transform = "scale(0.4)";
-         }
-      });
-
-      root.classList.remove("intro-pre");
-      void svg.getBoundingClientRect();
-
-      // Animate parts with stagger
-      const STEP = 110, DRAW = 1000;
-      parts.forEach((el, i) => {
-         let delay = 150 + i * STEP;
-         
-         // Add extra delay for windows (mk-light) - wait until Main (mk-animeh) finishes
-         if (el.classList.contains("mk-light")) {
-            const mainAnimDelay = parts.findIndex(p => p.classList.contains("mk-animeh"));
-            const mainStartTime = 150 + mainAnimDelay * STEP;
-            const mainEndTime = mainStartTime + DRAW;
-            delay = mainEndTime + 200; // Start after main finishes + 200ms buffer
-         }
-         
-         later(() => {
-            // انیمیشن برخاستن برای بدنه اصلی
-            if (el.classList.contains("mk-animeh")) {
-               el.style.transition = `opacity ${DRAW}ms ease, transform ${DRAW}ms cubic-bezier(0.68,-0.55,0.265,1.55)`;
-               el.style.opacity = "1";
-               el.style.transform = "translateY(0) scaleY(1)";  // بالا می‌رود و به شکل طبیعی برمی‌گردد
-            } else {
-               // انیمیشن عادی برای بقیه
-               el.style.transition = `opacity ${DRAW}ms ease, transform ${DRAW}ms cubic-bezier(0.22,1,0.36,1)`;
-               el.style.opacity = "1";
-               el.style.transform = "none";
-               
-               // پنجره‌ها: رنگ سفید شروع، سپس زرد شوند (روشن شدن چراغ)
-               if (el.classList.contains("mk-light")) {
-                  el.style.fill = "white";  // استفاده از style.fill به جای setAttribute
-                  el.style.filter = "none";  // بدون درخشندگی در حالت سفید
-                  el.style.transition = `opacity ${DRAW}ms ease, transform ${DRAW}ms cubic-bezier(0.22,1,0.36,1), fill 300ms ease`;
-                  later(() => {
-                     el.style.fill = "#FFEC3D";
-                     el.style.filter = "url(#windowGlow)";  // درخشندگی فقط زمانی که زرد است
-                  }, 1000);
-               }
+         // The three verticals on each side share one silhouette in the initial H.
+         // The crossbar uses the arrow's nine vertices, folded into a rectangle.
+         const crossbar = [285,328, 460,328, 635,328, 635,372, 520,372, 520,372, 400,372, 400,372, 285,372];
+         const chevron = [228,340, 460,214, 692,340, 677,368, 517,279, 517,435, 403,435, 403,279, 243,368];
+         const arrowEnd = coords(arrow);
+         const originals = new Map([arrow, ...panels, ...lines].map((el) => [el, el.getAttribute("points")]));
+         const rails = lines.map((el) => {
+            const to = coords(el);
+            const vertical = Math.abs(to[5] - to[1]) > Math.abs(to[4] - to[0]);
+            const left = to[0] < 460;
+            if (vertical) {
+               const cx = left ? 285 : 635;
+               return { el, to, from: [cx - 21,148, cx + 21,148, cx + 21,552, cx - 21,552], start: 640, end: 1330 };
             }
-         }, delay);
-      });
+            const anchor = left ? to[2] : to[0];
+            return { el, to, from: to.map((n, i) => i % 2 ? n : anchor), start: 2040, end: 2390, isBase: true };
+         });
+         const wings = panels.map((el) => {
+            const to = coords(el);
+            const hinge = to[0] < 460 ? 182.5 : 737.5;
+            const from = to.map((n, i) => i % 2 ? 390 + (n - 390) * .63 : hinge + (n - hinge) * .22);
+            return { el, from, to };
+         });
 
-      const drawn = 150 + parts.length * STEP + DRAW;
+         windows.forEach((el) => {
+            Object.assign(el.style, {
+               opacity: "0", fill: "white", filter: "none",
+               transformBox: "fill-box", transformOrigin: "center", transform: "scale(0.4)"
+            });
+         });
 
-      // Wait for windows to turn yellow before flying to header
-      const windowsYellowTime = drawn + 1000; // 1 second after windows appear
-      const flyDelay = windowsYellowTime + 500; // 500ms after they turn yellow
+         function draw(time) {
+            holder.style.opacity = progress(time, 0, 220);
+            rails.forEach(({ el, from, to, start, end, isBase }) => {
+               setPoints(el, from, to, progress(time, start, end));
+               if (isBase) el.style.opacity = progress(time, start, start + 90);
+            });
+            if (time < 1820) setPoints(arrow, crossbar, chevron, progress(time, 1330, 1820));
+            else setPoints(arrow, chevron, arrowEnd, progress(time, 1820, 2300));
+            const wingProgress = progress(time, 1730, 2340);
+            wings.forEach(({ el, from, to }) => {
+               setPoints(el, from, to, wingProgress);
+               el.style.opacity = wingProgress;
+            });
+         }
 
-      // Fly to header position
-      later(() => {
-         const rh = mark.getBoundingClientRect();
-         const sx = rh.width / (bw + 40), sy = rh.height / (bh + 40);
-         const tl = rh.left + (x1 - 20) * sx, tt = rh.top + (y1 - 20) * sy;
-         const tw = (bw + 40) * sx;
-         const rb = holder.getBoundingClientRect();
-         
-         holder.style.transformOrigin = "top left";
-         holder.style.transition = "transform 0.85s cubic-bezier(0.6,0,0.3,1)";
-         holder.style.transform = `translate(${tl - rb.left}px, ${tt - rb.top}px) scale(${tw / rb.width})`;
+         draw(0);
+         document.body.append(veil);
+         root.classList.remove("intro-pre");
+         await animateFor(2490, draw);
+         originals.forEach((points, el) => el.setAttribute("points", points));
 
-         later(() => {
-            root.classList.add("intro-landed");
-            holder.style.opacity = "0";
-            veil.classList.add("gone");
+         // Resume the original sequence: white windows → yellow glow → header flight.
+         windows.forEach((el) => {
+            el.style.transition = "opacity 1000ms ease, transform 1000ms cubic-bezier(.22,1,.36,1), fill 300ms ease";
+            el.style.opacity = "1";
+            el.style.transform = "none";
+         });
+         await wait(1000);
+         windows.forEach((el) => {
+            el.style.fill = "#FFEC3D";
+            if (glow) el.style.filter = `url(#${glow.id})`;
+         });
+         await wait(810);
 
-            // Sequence: header controls (0ms) → nav (150ms) → content (900ms finish)
-            root.classList.add("intro-hdone");
-            later(() => root.classList.add("intro-nav"), 0);
-            later(() => root.classList.add("intro-content"), 150);
-            later(() => finish(veil), 900);
-         }, 850);
-      }, flyDelay);
+         // Align the SVG artwork itself, including its different padding in the header.
+         const from = svg.getScreenCTM();
+         const to = mark.getScreenCTM();
+         const box = holder.getBoundingClientRect();
+         const scale = to.a / from.a;
+         const dx = to.e - box.left - (from.e - box.left) * scale;
+         const dy = to.f - box.top - (from.f - box.top) * scale;
+         const flight = holder.animate([
+            { transform: "none" },
+            { transform: `translate(${dx}px, ${dy}px) scale(${scale})` }
+         ], { duration: 850, easing: "cubic-bezier(.6,0,.3,1)", fill: "both" });
+         await flight.finished;
+
+         root.classList.add("intro-landed", "intro-hdone", "intro-nav");
+         holder.style.opacity = "0";
+         veil.classList.add("gone");
+         await wait(150);
+         root.classList.add("intro-content");
+         await wait(900);
+      } finally {
+         veil?.remove();
+         root.classList.remove("intro", "intro-pre", "intro-landed", "intro-hdone", "intro-nav", "intro-content");
+      }
    }
 
-   try {
-      if (document.readyState === "complete") run();
-      else window.addEventListener("load", run);
-   } catch (e) { finish(); }
+   const start = () => run().catch((error) => console.warn("Portfolio intro skipped:", error));
+   if (document.readyState === "complete") start();
+   else window.addEventListener("load", start, { once: true });
 })();
